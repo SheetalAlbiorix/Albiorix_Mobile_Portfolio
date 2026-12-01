@@ -1,0 +1,142 @@
+[
+    {
+        "app":  "daisy",
+        "index":  1,
+        "filename":  "daisy-1.webp",
+        "sizeBytes":  412672,
+        "alt":  "Daisy pet care app promotional screenshot 1"
+    },
+    {
+        "app":  "daisy",
+        "index":  2,
+        "filename":  "daisy-2.webp",
+        "sizeBytes":  645188,
+        "alt":  "Daisy pet care app promotional screenshot 2"
+    },
+    {
+        "app":  "daisy",
+        "index":  3,
+        "filename":  "daisy-3.webp",
+        "sizeBytes":  324666,
+        "alt":  "Daisy pet care app promotional screenshot 3"
+    },
+    {
+        "app":  "daisy",
+        "index":  4,
+        "filename":  "daisy-4.webp",
+        "sizeBytes":  433886,
+        "alt":  "Daisy pet care app promotional screenshot 4"
+    },
+    {
+        "app":  "daisy",
+        "index":  5,
+        "filename":  "daisy-5.webp",
+        "sizeBytes":  931160,
+        "alt":  "Daisy pet care app promotional screenshot 5"
+    },
+    {
+        "app":  "konga",
+        "index":  1,
+        "filename":  "konga-1.webp",
+        "sizeBytes":  82500,
+        "alt":  "Konga shopping app screenshot 1"
+    },
+    {
+        "app":  "konga",
+        "index":  2,
+        "filename":  "konga-2.webp",
+        "sizeBytes":  138958,
+        "alt":  "Konga shopping app screenshot 2"
+    },
+    {
+        "app":  "konga",
+        "index":  3,
+        "filename":  "konga-3.webp",
+        "sizeBytes":  93858,
+        "alt":  "Konga shopping app screenshot 3"
+    },
+    {
+        "app":  "konga",
+        "index":  4,
+        "filename":  "konga-4.webp",
+        "sizeBytes":  74908,
+        "alt":  "Konga shopping app screenshot 4"
+    },
+    {
+        "app":  "konga",
+        "index":  5,
+        "filename":  "konga-5.webp",
+        "sizeBytes":  74822,
+        "alt":  "Konga shopping app screenshot 5"
+    },
+    {
+        "app":  "ground",
+        "index":  1,
+        "filename":  "ground-1.webp",
+        "sizeBytes":  599352,
+        "alt":  "Ground News app screenshot 1"
+    },
+    {
+        "app":  "ground",
+        "index":  2,
+        "filename":  "ground-2.webp",
+        "sizeBytes":  852850,
+        "alt":  "Ground News app screenshot 2"
+    },
+    {
+        "app":  "ground",
+        "index":  3,
+        "filename":  "ground-3.webp",
+        "sizeBytes":  629716,
+        "alt":  "Ground News app screenshot 3"
+    },
+    {
+        "app":  "ground",
+        "index":  4,
+        "filename":  "ground-4.webp",
+        "sizeBytes":  802960,
+        "alt":  "Ground News app screenshot 4"
+    },
+    {
+        "app":  "ground",
+        "index":  5,
+        "filename":  "ground-5.webp",
+        "sizeBytes":  437852,
+        "alt":  "Ground News app screenshot 5"
+    },
+    {
+        "app":  "barbri",
+        "index":  1,
+        "filename":  "barbri-1.webp",
+        "sizeBytes":  81656,
+        "alt":  "BARBRI Study Plan app screenshot 1"
+    },
+    {
+        "app":  "barbri",
+        "index":  2,
+        "filename":  "barbri-2.webp",
+        "sizeBytes":  58892,
+        "alt":  "BARBRI Study Plan app screenshot 2"
+    },
+    {
+        "app":  "barbri",
+        "index":  3,
+        "filename":  "barbri-3.webp",
+        "sizeBytes":  45556,
+        "alt":  "BARBRI Study Plan app screenshot 3"
+    },
+    {
+        "app":  "barbri",
+        "index":  4,
+        "filename":  "barbri-4.webp",
+        "sizeBytes":  62812,
+        "alt":  "BARBRI Study Plan app screenshot 4"
+    },
+    {
+        "app":  "barbri",
+        "index":  5,
+        "filename":  "barbri-5.webp",
+        "sizeBytes":  53386,
+        "alt":  "BARBRI Study Plan app screenshot 5"
+    }
+]
