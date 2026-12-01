@@ -1,0 +1,8 @@
+functions/
+functions/.env
+functions/.env.*
+.env
+.env.*
+firebase-debug.log
+firebase-debug.*.log
+.firebase/

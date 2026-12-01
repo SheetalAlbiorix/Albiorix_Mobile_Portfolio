@@ -929,121 +929,1068 @@
     }
 
     /* =========================================================================
-       SECTION 3: TECHNICAL EXPERTISE (SOPHISTICATED RUNTIME SPECS)
+       ALBIORIX AT A GLANCE (PORTFOLIO HIGHLIGHTS STRIP)
        ========================================================================= */
-    .expertise-grid-2x2 {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 32px;
+    .glance-section {
+      padding: 54px 0;
+      position: relative;
+      z-index: 2;
     }
-    .tech-spec-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-xl);
-      padding: 44px;
+    .glance-strip-shell {
+      background: linear-gradient(180deg, rgba(20, 21, 25, 0.92) 0%, #0B0B0D 100%);
+      border-top: 1px solid rgba(165, 165, 170, 0.16);
+      border-bottom: 1px solid rgba(165, 165, 170, 0.16);
+      border-left: 1px solid rgba(255, 255, 255, 0.05);
+      border-right: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 22px;
+      padding: 40px 36px;
       position: relative;
       overflow: hidden;
-      transition: all 0.35s ease;
     }
-    .tech-spec-card:hover {
+    .glance-strip-shell::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 60% 80% at 50% 0%, rgba(231, 70, 72, 0.08), transparent 70%);
+      pointer-events: none;
+    }
+    .glance-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 32px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid rgba(165, 165, 170, 0.14);
+      position: relative;
+      z-index: 1;
+    }
+    .glance-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #E74648;
+    }
+    .glance-title {
+      font-size: clamp(22px, 2.5vw, 30px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #F4F4F5;
+    }
+    .glance-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      position: relative;
+      z-index: 1;
+    }
+    .glance-stat-item {
+      padding: 18px 28px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .glance-stat-item + .glance-stat-item::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 18%;
+      bottom: 18%;
+      width: 1px;
+      background: linear-gradient(to bottom, transparent, rgba(165, 165, 170, 0.28), transparent);
+    }
+    .glance-section.is-visible .glance-stat-item {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .glance-section.is-visible .glance-stat-item:nth-child(1) { transition-delay: 0ms; }
+    .glance-section.is-visible .glance-stat-item:nth-child(2) { transition-delay: 90ms; }
+    .glance-section.is-visible .glance-stat-item:nth-child(3) { transition-delay: 180ms; }
+    .glance-section.is-visible .glance-stat-item:nth-child(4) { transition-delay: 270ms; }
+
+    .glance-num {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: clamp(44px, 4.8vw, 64px);
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -0.04em;
+      color: #F4F4F5;
+      margin-bottom: 12px;
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+                  text-shadow 0.3s ease,
+                  color 0.3s ease;
+    }
+    .glance-stat-item.accent-red .glance-num {
+      color: #E74648;
+    }
+    .glance-stat-item:hover .glance-num {
+      transform: scale(1.05);
+      text-shadow: 0 0 28px rgba(231, 70, 72, 0.48);
+    }
+    .glance-label {
+      font-size: 14.5px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      color: #F4F4F5;
+    }
+    .glance-sub {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: #A5A5AA;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-top: 6px;
+    }
+
+    @media (max-width: 1024px) {
+      .glance-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .glance-stat-item {
+        padding: 22px 24px;
+      }
+      .glance-stat-item:nth-child(odd)::before {
+        display: none;
+      }
+      .glance-stat-item:nth-child(1),
+      .glance-stat-item:nth-child(2) {
+        border-bottom: 1px solid rgba(165, 165, 170, 0.16);
+      }
+    }
+    @media (max-width: 768px) {
+      .glance-section {
+        padding: 38px 0;
+      }
+      .glance-strip-shell {
+        padding: 28px 18px;
+      }
+      .glance-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .glance-stat-item {
+        padding: 18px 14px;
+      }
+      .glance-label {
+        font-size: 13px;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .glance-stat-item,
+      .glance-num {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+    }
+
+    /* =========================================================================
+       SECTION 3: INTERACTIVE ENGINEERING ECOSYSTEM (ASYMMETRIC BENTO GRID)
+       ========================================================================= */
+    .expertise-ecosystem-section {
+      position: relative;
+      overflow: hidden;
+    }
+    .eco-bg-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(ellipse 80% 70% at 50% 45%, #000 30%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 45%, #000 30%, transparent 100%);
+      pointer-events: none;
+      animation: ecoGridDrift 28s linear infinite;
+      z-index: 0;
+    }
+    @keyframes ecoGridDrift {
+      0% { transform: translate3d(0, 0, 0); }
+      50% { transform: translate3d(-24px, -24px, 0); }
+      100% { transform: translate3d(0, 0, 0); }
+    }
+    .eco-header-wrap {
+      position: relative;
+      z-index: 2;
+      max-width: 780px;
+      margin-bottom: 44px;
+    }
+    .eco-header-wrap .section-headline {
+      font-size: clamp(36px, 4.8vw, 58px);
+      line-height: 1.06;
+      letter-spacing: -0.03em;
+      margin-bottom: 18px;
+    }
+    .eco-header-wrap .section-headline .eco-accent-dot {
+      color: #E74648;
+    }
+    .eco-header-wrap .section-subtitle {
+      font-size: 17.5px;
+      line-height: 1.65;
+      color: #A5A5AA;
+      max-width: 640px;
+    }
+
+    /* Interactive Ecosystem Switcher Pills */
+    .eco-filter-bar {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px 16px;
+      margin-bottom: 30px;
+      background: rgba(23, 24, 28, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      backdrop-filter: blur(12px);
+    }
+    .eco-filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .eco-pill-btn {
+      padding: 8px 16px;
+      border-radius: 100px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: #101218;
+      color: #A5A5AA;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    .eco-pill-btn:hover {
+      color: #F4F4F5;
+      border-color: rgba(231, 70, 72, 0.5);
+    }
+    .eco-pill-btn.active {
+      background: rgba(231, 70, 72, 0.14);
+      border-color: #E74648;
+      color: #F4F4F5;
+      box-shadow: 0 0 18px rgba(231, 70, 72, 0.22);
+    }
+    .eco-hub-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: #A5A5AA;
+      letter-spacing: 0.06em;
+    }
+    .eco-pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #E74648;
+      box-shadow: 0 0 10px #E74648;
+      animation: ecoPulse 2.2s ease-in-out infinite;
+    }
+    @keyframes ecoPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(1.35); }
+    }
+
+    /* Asymmetric 12-Column Engineering Bento Grid */
+    .eco-bento-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 24px;
+    }
+    .eco-card {
+      position: relative;
+      background: linear-gradient(160deg, #141519 0%, #0B0B0D 100%);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 26px;
+      padding: 36px;
+      overflow: hidden;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+                  border-color 0.35s ease,
+                  box-shadow 0.35s ease,
+                  opacity 0.3s ease;
+    }
+    .eco-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 85% 15%, rgba(231, 70, 72, 0.09), transparent 55%);
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      pointer-events: none;
+    }
+    .eco-card:hover,
+    .eco-card.is-active {
       transform: translateY(-6px);
       border-color: #E74648;
-      background: var(--graphite-elevated);
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8), 0 0 35px rgba(231, 70, 72, 0.18);
+      box-shadow: 0 26px 64px rgba(0, 0, 0, 0.85), 0 0 38px rgba(231, 70, 72, 0.16);
     }
-    .tech-card-header {
+    .eco-card:hover::before,
+    .eco-card.is-active::before {
+      opacity: 1;
+    }
+    .eco-card.is-dimmed {
+      opacity: 0.42;
+    }
+
+    /* Bento Spans (Asymmetric Composition) */
+    .eco-card-flutter { grid-column: span 7; }
+    .eco-card-ios { grid-column: span 5; }
+    .eco-card-android { grid-column: span 5; }
+    .eco-card-react { grid-column: span 7; }
+
+    /* Unique Technical Pattern Layers */
+    .eco-pattern-circuit {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.35;
+      transition: opacity 0.35s ease, transform 0.6s ease;
+    }
+    .eco-card:hover .eco-pattern-circuit {
+      opacity: 0.65;
+      transform: scale(1.03);
+    }
+
+    .eco-card-top {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 26px;
+    }
+    .eco-logo-stage {
+      width: 72px;
+      height: 72px;
+      border-radius: 20px;
+      background: rgba(37, 38, 43, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      display: grid;
+      place-items: center;
+      position: relative;
+      flex-shrink: 0;
+      transition: border-color 0.35s ease, transform 0.35s ease, box-shadow 0.35s ease;
+    }
+    .eco-card:hover .eco-logo-stage,
+    .eco-card.is-active .eco-logo-stage {
+      border-color: rgba(231, 70, 72, 0.65);
+      box-shadow: 0 0 24px rgba(231, 70, 72, 0.22);
+      transform: scale(1.05);
+    }
+    .eco-logo-stage svg {
+      width: 38px;
+      height: 38px;
+      display: block;
+      transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .eco-card-flutter:hover .eco-logo-stage svg {
+      transform: translateY(-2px) scale(1.06);
+    }
+    .eco-card-react .eco-logo-stage svg {
+      animation: ecoAtomSpin 18s linear infinite;
+    }
+    .eco-card-react:hover .eco-logo-stage svg {
+      animation-duration: 7s;
+    }
+    @keyframes ecoAtomSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .eco-card-ios:hover .eco-logo-stage svg {
+      transform: scale(1.08);
+    }
+    .eco-card-android:hover .eco-logo-stage svg {
+      transform: translateY(-3px);
+    }
+
+    .eco-meta-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+    }
+    .eco-platform-tag {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 6px 12px;
+      border-radius: 100px;
+      background: #25262B;
+      color: #F4F4F5;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .eco-expand-hint {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: #A5A5AA;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.25s ease;
+    }
+    .eco-card:hover .eco-expand-hint,
+    .eco-card.is-active .eco-expand-hint {
+      color: #E74648;
+    }
+    .eco-expand-chevron {
+      display: inline-block;
+      transition: transform 0.3s ease;
+    }
+    .eco-card.is-expanded .eco-expand-chevron {
+      transform: rotate(180deg);
+    }
+
+    .eco-card-body {
+      position: relative;
+      z-index: 2;
+    }
+    .eco-card-title {
+      font-size: 27px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #F4F4F5;
+      margin-bottom: 10px;
+    }
+    .eco-card-desc {
+      font-size: 15.5px;
+      line-height: 1.65;
+      color: #A5A5AA;
+      margin-bottom: 22px;
+      max-width: 560px;
+    }
+
+    /* Unique Compact Visual Widgets per Discipline */
+    .eco-visual-panel {
+      position: relative;
+      z-index: 2;
+      background: rgba(16, 17, 21, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 16px;
+      padding: 16px 18px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 22px;
+      gap: 14px;
+      flex-wrap: wrap;
     }
-    .tech-svg-box {
-      width: 58px;
-      height: 58px;
-      border-radius: 16px;
-      background: rgba(231, 70, 72, 0.08);
-      border: 1px solid var(--border-subtle);
-      display: grid;
-      place-items: center;
-    }
-    .tech-svg-box svg {
-      width: 32px;
-      height: 32px;
-      display: block;
-    }
-    .tech-category-pill {
-      font-size: 11px;
-      font-weight: 800;
+    .eco-node-flow {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
       font-family: var(--font-mono);
-      padding: 6px 12px;
-      border-radius: 100px;
-      background: #222630;
-      color: #94a3b8;
+      font-size: 11.5px;
+      color: #F4F4F5;
+    }
+    .eco-node-chip {
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: #25262B;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .eco-node-chip.highlight {
+      border-color: rgba(231, 70, 72, 0.55);
+      background: rgba(231, 70, 72, 0.12);
+      color: #F4F4F5;
+    }
+    .eco-node-arrow {
+      color: #E74648;
+      font-weight: 800;
     }
 
-    .tech-spec-card h3 {
-      font-size: 26px;
-      font-weight: 800;
-      color: #fff;
-      margin-bottom: 12px;
+    .eco-device-forms {
+      display: flex;
+      align-items: flex-end;
+      gap: 10px;
     }
-    .tech-spec-card p {
-      font-size: 15px;
-      line-height: 1.7;
-      color: var(--text-muted);
-      margin-bottom: 24px;
+    .eco-form-box {
+      border: 1.5px solid rgba(244, 244, 245, 0.35);
+      border-radius: 4px;
+      background: rgba(37, 38, 43, 0.6);
+      transition: border-color 0.3s ease;
     }
-    .spec-code-block {
-      background: #101218;
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      padding: 18px;
+    .eco-card:hover .eco-form-box {
+      border-color: #E74648;
+    }
+    .eco-form-phone { width: 14px; height: 24px; }
+    .eco-form-fold { width: 24px; height: 26px; }
+    .eco-form-tablet { width: 32px; height: 24px; }
+
+    /* Expandable Technical Drawer */
+    .eco-drawer {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.35s cubic-bezier(0.16, 1, 0.3, 1), margin-top 0.35s ease;
+      margin-top: 0;
+    }
+    .eco-card.is-expanded .eco-drawer {
+      grid-template-rows: 1fr;
+      margin-top: 16px;
+    }
+    .eco-drawer-inner {
+      overflow: hidden;
+    }
+    .eco-drawer-content {
+      padding: 16px 18px;
+      border-radius: 14px;
+      background: #0B0B0D;
+      border: 1px solid rgba(231, 70, 72, 0.28);
       font-family: var(--font-mono);
-      font-size: 12.5px;
-      color: #94a3b8;
-      line-height: 1.8;
+      font-size: 12px;
+      line-height: 1.85;
+      color: #A5A5AA;
     }
-    .spec-code-block span.key { color: var(--brand-red); font-weight: 700; }
-    .spec-code-block span.val { color: #f1f5f9; }
+    .eco-drawer-content .eco-kv-key {
+      color: #E74648;
+      font-weight: 700;
+    }
+    .eco-drawer-content .eco-kv-val {
+      color: #F4F4F5;
+    }
+
+    /* Bottom Brand Statement */
+    .eco-brand-statement {
+      position: relative;
+      z-index: 2;
+      margin-top: 52px;
+      padding: 30px 36px;
+      border-radius: 20px;
+      background: linear-gradient(90deg, rgba(23, 24, 28, 0.9) 0%, rgba(37, 38, 43, 0.55) 50%, rgba(23, 24, 28, 0.9) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .eco-statement-text {
+      font-size: clamp(20px, 2.3vw, 28px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #F4F4F5;
+    }
+    .eco-statement-text span {
+      color: #E74648;
+    }
+    .eco-statement-tag {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #A5A5AA;
+      padding: 8px 14px;
+      border-radius: 100px;
+      border: 1px solid rgba(231, 70, 72, 0.35);
+      background: rgba(231, 70, 72, 0.08);
+    }
 
     /* =========================================================================
-       SECTION 4: DEVELOPMENT JOURNEY (01-06 TIMELINE)
+       SECTION 4: FROM VISION TO REALITY (INTERACTIVE CONNECTED TIMELINE)
        ========================================================================= */
-    .process-timeline-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 28px;
+    .journey-section {
+      position: relative;
+      overflow: hidden;
     }
-    .process-node-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-lg);
-      padding: 36px 30px;
-      transition: all 0.3s ease;
+    .journey-header-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-bottom: 56px;
     }
-    .process-node-card:hover {
-      transform: translateY(-6px);
-      border-color: var(--border-muted);
-      background: var(--bg-card-hover);
+    .journey-header-copy {
+      max-width: 680px;
     }
-    .step-number-tag {
-      font-family: var(--font-mono);
-      font-size: 13px;
-      font-weight: 800;
-      color: #E74648;
+    .journey-header-copy .section-headline {
+      font-size: clamp(36px, 4.6vw, 56px);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
       margin-bottom: 14px;
-      display: block;
     }
-    .process-node-card h4 {
-      font-size: 20px;
+    .journey-header-copy .section-headline span {
+      color: #E74648;
+    }
+    .journey-header-copy .section-subtitle {
+      font-size: 17px;
+      line-height: 1.6;
+      color: #A5A5AA;
+    }
+    .journey-stage-telemetry {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 18px;
+      border-radius: 100px;
+      background: #17181C;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: #A5A5AA;
+      letter-spacing: 0.06em;
+    }
+    .journey-telemetry-active {
+      color: #F4F4F5;
       font-weight: 800;
-      color: #fff;
-      margin-bottom: 10px;
     }
-    .process-node-card p {
-      font-size: 14px;
-      line-height: 1.65;
-      color: var(--text-muted);
+    .journey-telemetry-active span {
+      color: #E74648;
+    }
+
+    /* Desktop Connected Horizontal Timeline */
+    .journey-track-wrap {
+      position: relative;
+      --journey-progress: 18%;
+      padding: 18px 0;
+    }
+    .journey-spine {
+      position: absolute;
+      top: 50%;
+      left: 8.333%;
+      right: 8.333%;
+      height: 2px;
+      background: rgba(255, 255, 255, 0.1);
+      transform: translateY(-50%);
+      z-index: 1;
+      border-radius: 2px;
+    }
+    .journey-spine-fill {
+      position: absolute;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: var(--journey-progress);
+      background: linear-gradient(90deg, #761F27 0%, #E74648 100%);
+      box-shadow: 0 0 18px rgba(231, 70, 72, 0.65);
+      transition: width 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+      border-radius: 2px;
+    }
+
+    .journey-stages-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 14px;
+      align-items: stretch;
+    }
+
+    .journey-stage {
+      position: relative;
+      display: grid;
+      grid-template-rows: 1fr 64px 1fr;
+      align-items: center;
+      min-height: 450px;
+      cursor: pointer;
+    }
+
+    /* Central Milestone Node */
+    .journey-node-slot {
+      grid-row: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      z-index: 4;
+    }
+    .journey-node {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: #14151A;
+      border: 2px solid rgba(255, 255, 255, 0.16);
+      display: grid;
+      place-items: center;
+      color: #A5A5AA;
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+                  border-color 0.35s ease,
+                  background 0.35s ease,
+                  color 0.35s ease,
+                  box-shadow 0.35s ease;
+    }
+    .journey-node svg {
+      width: 22px;
+      height: 22px;
+      transition: transform 0.35s ease;
+    }
+    .journey-stage.is-reached .journey-node,
+    .journey-stage.is-in-view .journey-node {
+      border-color: rgba(231, 70, 72, 0.7);
+      color: #F4F4F5;
+      background: #1D1518;
+    }
+    .journey-stage:hover .journey-node,
+    .journey-stage.is-active .journey-node {
+      border-color: #E74648;
+      background: radial-gradient(circle at 30% 30%, #2b1418 0%, #121014 100%);
+      color: #F4F4F5;
+      transform: scale(1.14);
+      box-shadow: 0 0 28px rgba(231, 70, 72, 0.55), inset 0 0 14px rgba(231, 70, 72, 0.22);
+    }
+
+    /* Custom Per-Stage Icon Animations (Static when inactive, animated on active or hover) */
+    .journey-node svg {
+      width: 24px;
+      height: 24px;
+      overflow: visible;
+    }
+
+    /* 01 DISCOVER: Magnifying glass + scanning ring */
+    .icon-discover .scan-ring {
+      opacity: 0;
+      transform-origin: 10.5px 10.5px;
+    }
+    .journey-stage.is-active .icon-discover .scan-ring,
+    .journey-stage:hover .icon-discover .scan-ring {
+      animation: discoverScanRing 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+    .journey-stage.is-active .icon-discover .lens-group,
+    .journey-stage:hover .icon-discover .lens-group {
+      animation: discoverSubtleSweep 2.4s ease-in-out infinite;
+      transform-origin: 12px 12px;
+    }
+    @keyframes discoverScanRing {
+      0% { transform: scale(0.75); opacity: 0.85; }
+      75%, 100% { transform: scale(1.55); opacity: 0; }
+    }
+    @keyframes discoverSubtleSweep {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-6deg); }
+    }
+
+    /* 02 STRATEGIZE: Circuit brain + pulsing connected nodes */
+    .icon-strategize .brain-node {
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    .journey-stage.is-active .icon-strategize .node-1,
+    .journey-stage:hover .icon-strategize .node-1 {
+      animation: strategizeNodePulse 2s ease-in-out infinite;
+    }
+    .journey-stage.is-active .icon-strategize .node-2,
+    .journey-stage:hover .icon-strategize .node-2 {
+      animation: strategizeNodePulse 2s ease-in-out 0.4s infinite;
+    }
+    .journey-stage.is-active .icon-strategize .node-3,
+    .journey-stage:hover .icon-strategize .node-3 {
+      animation: strategizeNodePulse 2s ease-in-out 0.8s infinite;
+    }
+    @keyframes strategizeNodePulse {
+      0%, 100% { opacity: 0.55; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.38); }
+    }
+
+    /* 03 DESIGN: Pen nib + gentle drawing Bezier stroke */
+    .icon-design .design-pen {
+      transform-origin: 18px 6px;
+    }
+    .icon-design .design-curve {
+      stroke-dasharray: 18;
+      stroke-dashoffset: 0;
+    }
+    .journey-stage.is-active .icon-design .design-pen,
+    .journey-stage:hover .icon-design .design-pen {
+      animation: designPenTilt 2.4s ease-in-out infinite;
+    }
+    .journey-stage.is-active .icon-design .design-curve,
+    .journey-stage:hover .icon-design .design-curve {
+      animation: designStrokeDraw 2.4s ease-in-out infinite;
+    }
+    @keyframes designPenTilt {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      50% { transform: translate(-1px, 1px) rotate(-8deg); }
+    }
+    @keyframes designStrokeDraw {
+      0% { stroke-dashoffset: 18; opacity: 0.4; }
+      55%, 85% { stroke-dashoffset: 0; opacity: 1; }
+      100% { stroke-dashoffset: 0; opacity: 0.4; }
+    }
+
+    /* 04 DEVELOP: Code brackets + blinking typing cursor */
+    .journey-stage.is-active .icon-develop .code-cursor,
+    .journey-stage:hover .icon-develop .code-cursor {
+      animation: developCursorBlink 1.1s steps(2, start) infinite;
+    }
+    .journey-stage.is-active .icon-develop .code-brackets,
+    .journey-stage:hover .icon-develop .code-brackets {
+      animation: developBracketPulse 2.2s ease-in-out infinite;
+    }
+    @keyframes developCursorBlink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.12; }
+    }
+    @keyframes developBracketPulse {
+      0%, 100% { opacity: 0.92; }
+      50% { opacity: 1; }
+    }
+
+    /* 05 TEST: Scanning bug transitioning cleanly to verified checkmark */
+    .icon-test .test-bug { opacity: 0.9; }
+    .icon-test .test-scan-line { opacity: 0; }
+    .icon-test .test-check {
+      opacity: 0;
+      stroke-dasharray: 16;
+      stroke-dashoffset: 16;
+    }
+    .journey-stage.is-active .icon-test .test-bug,
+    .journey-stage:hover .icon-test .test-bug {
+      animation: testBugFade 3s ease-in-out infinite;
+    }
+    .journey-stage.is-active .icon-test .test-scan-line,
+    .journey-stage:hover .icon-test .test-scan-line {
+      animation: testScanSweep 3s ease-in-out infinite;
+    }
+    .journey-stage.is-active .icon-test .test-check,
+    .journey-stage:hover .icon-test .test-check {
+      animation: testCheckResolve 3s ease-in-out infinite;
+    }
+    @keyframes testBugFade {
+      0%, 28% { opacity: 0.95; transform: scale(1); }
+      45%, 85% { opacity: 0.14; transform: scale(0.92); }
+      100% { opacity: 0.95; transform: scale(1); }
+    }
+    @keyframes testScanSweep {
+      0% { transform: translateY(-5px); opacity: 0; }
+      15% { opacity: 1; }
+      45% { transform: translateY(7px); opacity: 1; }
+      55%, 100% { transform: translateY(7px); opacity: 0; }
+    }
+    @keyframes testCheckResolve {
+      0%, 36% { stroke-dashoffset: 16; opacity: 0; }
+      55%, 86% { stroke-dashoffset: 0; opacity: 1; }
+      100% { stroke-dashoffset: 16; opacity: 0; }
+    }
+
+    /* 06 DELIVER: Sleek rocket with subtle upward launch motion */
+    .icon-deliver .rocket-thrust {
+      opacity: 0.25;
+      transform-origin: 6px 18px;
+    }
+    .journey-stage.is-active .icon-deliver .rocket-ship,
+    .journey-stage:hover .icon-deliver .rocket-ship {
+      animation: deliverRocketLift 2s ease-in-out infinite;
+    }
+    .journey-stage.is-active .icon-deliver .rocket-thrust,
+    .journey-stage:hover .icon-deliver .rocket-thrust {
+      animation: deliverThrustGlow 1.1s ease-in-out infinite;
+    }
+    @keyframes deliverRocketLift {
+      0%, 100% { transform: translate(0, 0); }
+      50% { transform: translate(1.2px, -2.2px); }
+    }
+    @keyframes deliverThrustGlow {
+      0%, 100% { opacity: 0.35; transform: scale(0.9); }
+      50% { opacity: 1; transform: scale(1.18); }
+    }
+
+    /* Accessibility: Respect Reduced Motion Preferences */
+    @media (prefers-reduced-motion: reduce) {
+      .journey-spine-fill,
+      .journey-node,
+      .journey-node svg,
+      .journey-node svg *,
+      .eco-bg-grid,
+      .eco-pulse-dot,
+      .eco-card-react .eco-logo-stage svg {
+        animation: none !important;
+        transition: none !important;
+      }
+      .icon-test .test-check {
+        opacity: 1;
+        stroke-dashoffset: 0;
+      }
+    }
+
+    /* Alternating Top / Bottom Slots */
+    .journey-panel-slot {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+    .journey-number-slot {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 14px 8px;
+    }
+
+    /* Odd Stages: Panel Top (Row 1), Big Number Bottom (Row 3) */
+    .journey-stage.stage-odd .journey-panel-slot {
+      grid-row: 1;
+      align-self: end;
+      padding-bottom: 22px;
+    }
+    .journey-stage.stage-odd .journey-number-slot {
+      grid-row: 3;
+      align-self: start;
+      padding-top: 18px;
+    }
+
+    /* Even Stages: Big Number Top (Row 1), Panel Bottom (Row 3) */
+    .journey-stage.stage-even .journey-number-slot {
+      grid-row: 1;
+      align-self: end;
+      padding-bottom: 18px;
+    }
+    .journey-stage.stage-even .journey-panel-slot {
+      grid-row: 3;
+      align-self: start;
+      padding-top: 22px;
+    }
+
+    /* Connector Stems */
+    .journey-panel-slot::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      width: 2px;
+      height: 22px;
+      background: linear-gradient(to bottom, rgba(231, 70, 72, 0.55), rgba(255, 255, 255, 0.1));
+      transform: translateX(-50%);
+      transition: background 0.3s ease;
+    }
+    .journey-stage.stage-odd .journey-panel-slot::after {
+      bottom: 0;
+    }
+    .journey-stage.stage-even .journey-panel-slot::after {
+      top: 0;
+      background: linear-gradient(to top, rgba(231, 70, 72, 0.55), rgba(255, 255, 255, 0.1));
+    }
+
+    /* Giant Editorial Milestone Numbers */
+    .journey-big-num {
+      font-family: var(--font-mono);
+      font-size: clamp(42px, 4.2vw, 58px);
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -0.04em;
+      color: rgba(244, 244, 245, 0.13);
+      transition: color 0.35s ease, transform 0.35s ease, text-shadow 0.35s ease;
+      user-select: none;
+    }
+    .journey-stage.is-in-view .journey-big-num,
+    .journey-stage.is-reached .journey-big-num {
+      color: rgba(244, 244, 245, 0.28);
+    }
+    .journey-stage:hover .journey-big-num,
+    .journey-stage.is-active .journey-big-num {
+      color: #E74648;
+      transform: scale(1.06);
+      text-shadow: 0 0 28px rgba(231, 70, 72, 0.35);
+    }
+    .journey-phase-kicker {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #A5A5AA;
+      margin-top: 6px;
+    }
+
+    /* Surface Panels (Distinct from Rectangular Grids) */
+    .journey-panel {
+      background: linear-gradient(165deg, rgba(37, 38, 43, 0.58) 0%, rgba(16, 17, 21, 0.92) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-top: 2px solid rgba(231, 70, 72, 0.35);
+      border-radius: 18px;
+      padding: 20px 18px;
+      backdrop-filter: blur(14px);
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+                  border-color 0.35s ease,
+                  box-shadow 0.35s ease,
+                  background 0.35s ease;
+    }
+    .journey-stage:hover .journey-panel,
+    .journey-stage.is-active .journey-panel {
+      transform: translateY(-4px);
+      border-color: #E74648;
+      background: linear-gradient(165deg, rgba(46, 30, 34, 0.68) 0%, rgba(18, 18, 22, 0.96) 100%);
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.78), 0 0 28px rgba(231, 70, 72, 0.15);
+    }
+    .journey-panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .journey-step-code {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      color: #E74648;
+    }
+    .journey-panel-title {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      color: #F4F4F5;
+      margin-bottom: 8px;
+    }
+    .journey-panel-desc {
+      font-size: 13px;
+      line-height: 1.58;
+      color: #A5A5AA;
+    }
+
+    /* Hover / Active Extra Details Reveal */
+    .journey-extra-wrap {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.32s cubic-bezier(0.16, 1, 0.3, 1), margin-top 0.32s ease;
+      margin-top: 0;
+    }
+    .journey-stage:hover .journey-extra-wrap,
+    .journey-stage.is-active .journey-extra-wrap {
+      grid-template-rows: 1fr;
+      margin-top: 12px;
+    }
+    .journey-extra-inner {
+      overflow: hidden;
+    }
+    .journey-extra-pill {
+      padding-top: 10px;
+      border-top: 1px dashed rgba(231, 70, 72, 0.35);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      line-height: 1.5;
+      color: #F4F4F5;
+    }
+    .journey-extra-pill span {
+      color: #E74648;
+      font-weight: 700;
     }
 
     /* =========================================================================
@@ -1161,6 +2108,243 @@
     }
     .contact-card-item.copied .toast-copied { opacity: 1; }
 
+    /* Project Enquiry Form & Company Contact Hub */
+    .enquiry-layout-grid {
+      display: grid;
+      grid-template-columns: 0.92fr 1.28fr;
+      gap: 32px;
+      align-items: stretch;
+      margin-bottom: 32px;
+    }
+    .company-info-panel,
+    .enquiry-form-panel {
+      background: linear-gradient(155deg, rgba(23, 24, 29, 0.94) 0%, #0E0F13 100%);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: var(--radius-xl);
+      padding: 38px 34px;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.78);
+    }
+    .company-info-panel {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+      border-top: 2px solid rgba(231, 70, 72, 0.55);
+    }
+    .company-info-head h3 {
+      font-size: 24px;
+      font-weight: 800;
+      color: #F4F4F5;
+      margin: 10px 0 8px;
+      letter-spacing: -0.02em;
+    }
+    .company-info-head p {
+      font-size: 14.5px;
+      line-height: 1.65;
+      color: #A5A5AA;
+    }
+    .company-detail-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .company-detail-row {
+      padding: 16px 18px;
+      border-radius: 14px;
+      background: rgba(37, 38, 43, 0.42);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      transition: border-color 0.25s ease, transform 0.25s ease;
+    }
+    .company-detail-row:hover {
+      border-color: rgba(231, 70, 72, 0.48);
+      transform: translateY(-2px);
+    }
+    .company-detail-label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #E74648;
+      margin-bottom: 6px;
+    }
+    .company-detail-val {
+      font-size: 14.5px;
+      line-height: 1.6;
+      color: #F4F4F5;
+      font-weight: 600;
+    }
+    .company-detail-val a {
+      color: #F4F4F5;
+      text-decoration: none;
+    }
+    .company-detail-val a:hover {
+      color: #E74648;
+    }
+
+    .enquiry-form-head {
+      margin-bottom: 24px;
+    }
+    .enquiry-form-head h3 {
+      font-size: 24px;
+      font-weight: 800;
+      color: #F4F4F5;
+      margin-bottom: 6px;
+      letter-spacing: -0.02em;
+    }
+    .enquiry-form-head p {
+      font-size: 14px;
+      color: #A5A5AA;
+    }
+    .enquiry-form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+    .enquiry-field {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .enquiry-field.full-span {
+      grid-column: 1 / -1;
+    }
+    .enquiry-field label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #F4F4F5;
+      letter-spacing: 0.02em;
+    }
+    .enquiry-field label .req-star {
+      color: #E74648;
+      margin-left: 3px;
+    }
+    .enquiry-field label .opt-tag {
+      font-weight: 500;
+      font-size: 11px;
+      color: #A5A5AA;
+      margin-left: 4px;
+    }
+    .enquiry-input,
+    .enquiry-select,
+    .enquiry-textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: #0B0B0D;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #F4F4F5;
+      font-family: inherit;
+      font-size: 14px;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+      outline: none;
+    }
+    .enquiry-select {
+      cursor: pointer;
+    }
+    .enquiry-select option {
+      background: #141519;
+      color: #F4F4F5;
+    }
+    .enquiry-textarea {
+      min-height: 112px;
+      resize: vertical;
+    }
+    .enquiry-input::placeholder,
+    .enquiry-textarea::placeholder {
+      color: rgba(165, 165, 170, 0.55);
+    }
+    .enquiry-input:focus,
+    .enquiry-select:focus,
+    .enquiry-textarea:focus {
+      border-color: #E74648;
+      box-shadow: 0 0 0 3px rgba(231, 70, 72, 0.18);
+    }
+    .enquiry-hp-field {
+      position: absolute;
+      left: -9999px;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .enquiry-submit-row {
+      margin-top: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .btn-submit-enquiry {
+      padding: 15px 32px;
+      border-radius: 100px;
+      border: none;
+      background: linear-gradient(135deg, #E74648 0%, #B8292F 100%);
+      color: #FFFFFF;
+      font-size: 14.5px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 8px 26px rgba(231, 70, 72, 0.34);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, opacity 0.25s ease;
+    }
+    .btn-submit-enquiry:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 32px rgba(231, 70, 72, 0.48);
+    }
+    .btn-submit-enquiry:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+    .enquiry-privacy-note {
+      font-size: 12px;
+      color: #A5A5AA;
+    }
+    .enquiry-feedback {
+      margin-top: 18px;
+      padding: 15px 18px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      line-height: 1.6;
+      display: none;
+    }
+    .enquiry-feedback.is-success {
+      display: block;
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.42);
+      color: #D1FAE5;
+    }
+    .enquiry-feedback.is-error {
+      display: block;
+      background: rgba(231, 70, 72, 0.12);
+      border: 1px solid rgba(231, 70, 72, 0.45);
+      color: #FECACA;
+    }
+
+    @media (max-width: 1024px) {
+      .enquiry-layout-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .company-info-panel,
+      .enquiry-form-panel {
+        padding: 26px 20px;
+      }
+      .enquiry-form-grid {
+        grid-template-columns: 1fr;
+      }
+      .btn-submit-enquiry {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+
     /* Footer */
     footer {
       border-top: 1px solid var(--border-subtle);
@@ -1239,8 +2423,58 @@
         grid-template-columns: 1fr;
         gap: 40px;
       }
-      .expertise-grid-2x2 { grid-template-columns: 1fr; }
-      .process-timeline-grid { grid-template-columns: repeat(2, 1fr); }
+      .eco-bento-grid { grid-template-columns: repeat(2, 1fr); }
+      .eco-card-flutter, .eco-card-ios, .eco-card-android, .eco-card-react { grid-column: span 1; }
+      .journey-track-wrap {
+        padding: 8px 0 8px 34px;
+      }
+      .journey-spine {
+        top: 26px;
+        bottom: 26px;
+        left: 25px;
+        right: auto;
+        width: 2px;
+        height: auto;
+        transform: none;
+      }
+      .journey-spine-fill {
+        width: 100%;
+        height: var(--journey-progress);
+        transition: height 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      .journey-stages-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+      .journey-stage {
+        min-height: auto;
+        grid-template-rows: auto;
+        grid-template-columns: 1fr;
+        padding-left: 26px;
+      }
+      .journey-node-slot {
+        position: absolute;
+        left: -34px;
+        top: 18px;
+        grid-row: auto;
+      }
+      .journey-node {
+        width: 44px;
+        height: 44px;
+      }
+      .journey-stage.stage-odd .journey-number-slot,
+      .journey-stage.stage-even .journey-number-slot {
+        display: none;
+      }
+      .journey-stage.stage-odd .journey-panel-slot,
+      .journey-stage.stage-even .journey-panel-slot {
+        grid-row: 1;
+        padding: 0;
+        align-self: stretch;
+      }
+      .journey-panel-slot::after {
+        display: none;
+      }
       .why-values-grid { grid-template-columns: 1fr; }
       .contact-cards-row { grid-template-columns: 1fr; }
       .carousel-stage-container { height: 480px; }
@@ -1255,7 +2489,11 @@
       .showcase-daisy-layout, .showcase-konga-layout, .showcase-ground-layout, .showcase-barbri-layout, .why-albiorix-card {
         padding: 30px 20px;
       }
-      .process-timeline-grid { grid-template-columns: 1fr; }
+      .journey-panel { padding: 18px 16px; }
+      .journey-stage-telemetry { width: 100%; justify-content: space-between; }
+      .eco-bento-grid { grid-template-columns: 1fr; }
+      .eco-card { padding: 26px; }
+      .eco-brand-statement { padding: 24px 20px; }
       .closing-cta-card { flex-direction: column; align-items: flex-start; padding: 36px 22px; }
       .carousel-stage-container { height: 420px; }
       .carousel-phone-item { width: 180px; height: 380px; }
@@ -1977,6 +3215,35 @@
       object-fit: contain;
       object-position: center;
     }
+    #case-letyouknow {
+      --case-accent: #3985CB;
+      --case-accent-subtle: rgba(57, 133, 203, 0.14);
+      --case-glow: rgba(57, 133, 203, 0.30);
+      --case-border: rgba(57, 133, 203, 0.38);
+    }
+    #case-letyouknow .case-card-panel {
+      background: linear-gradient(155deg, rgba(19, 32, 48, 0.86) 0%, rgba(15, 19, 28, 0.94) 100%);
+      border-color: rgba(57, 133, 203, 0.28);
+    }
+    #case-letyouknow .auto-silhouette-accent {
+      position: absolute;
+      top: 22px;
+      right: 26px;
+      width: 150px;
+      height: 48px;
+      opacity: 0.22;
+      pointer-events: none;
+    }
+    #case-letyouknow .live-screen-viewport {
+      background: linear-gradient(180deg, #256BB5 0%, #1c5493 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #case-letyouknow .live-screen-viewport img {
+      object-fit: contain;
+      object-position: center;
+    }
 
     /* Upgraded Screenshot Filmstrips */
     .filmstrip-strip {
@@ -2297,6 +3564,20 @@
               </div>
             </div>
 
+            <!-- Phone 7: LetYouKnow – Bid On New Cars -->
+            <div class="carousel-phone-item pos-hidden" id="phone-7" onclick="handlePhoneClick(7)">
+              <div class="phone-chassis">
+                <div class="phone-glass-glare"></div>
+                <div class="phone-dynamic-island">
+                  <div class="island-camera-lens"></div>
+                </div>
+                <div class="phone-display">
+                  <img id="carousel-img-7" src="assets/letyouknow-1.webp" alt="LetYouKnow – Bid On New Cars Mobile App">
+                </div>
+                <div class="phone-floating-tag">LetYouKnow</div>
+              </div>
+            </div>
+
           </div>
         </div>
 
@@ -2327,6 +3608,7 @@
                 <div class="carousel-dot" onclick="goToCarouselIndex(4)"></div>
                 <div class="carousel-dot" onclick="goToCarouselIndex(5)"></div>
                 <div class="carousel-dot" onclick="goToCarouselIndex(6)"></div>
+                <div class="carousel-dot" onclick="goToCarouselIndex(7)"></div>
               </div>
               <button class="nav-arrow-btn" onclick="nextCarouselProject()" title="Next Phone">›</button>
             </div>
@@ -2749,92 +4031,361 @@
             </div>
           </article>
 
+          <!-- Showcase 8: LetYouKnow – Bid On New Cars -->
+          <article class="showcase-grid-bespoke reverse" id="case-letyouknow">
+            <!-- Left: Live Smartphone Mockup + Filmstrip (All 5 Screenshots) -->
+            <div class="showcase-device-stage">
+              <div class="device-ambient-glow" style="background: radial-gradient(circle, rgba(57, 133, 203, 0.30) 0%, rgba(125, 185, 232, 0.08) 45%, transparent 72%);"></div>
+              <div class="live-device-mockup" onclick="openLightboxImage('letyouknow')">
+                <div class="live-inner-bezel"></div>
+                <div class="live-island"><div class="live-camera-lens"></div></div>
+                <div class="live-glass-glare"></div>
+                <div class="live-screen-viewport">
+                  <img id="letyouknow-showcase-img" src="assets/letyouknow-1.webp" alt="LetYouKnow – Bid On New Cars Live Experience">
+                </div>
+              </div>
+              <div class="filmstrip-row-wrapper">
+                <button class="filmstrip-arrow-btn" onclick="prevProjectImg('letyouknow')" title="Previous Screen" aria-label="Previous Screen">‹</button>
+                <div class="filmstrip-strip">
+                  <button class="filmstrip-item-btn active" onclick="setProjectImg('letyouknow', 1)" aria-label="View Screen 1: Find Your Brand New Car"><img src="assets/letyouknow-1.webp" alt="LetYouKnow Search Screen 1"></button>
+                  <button class="filmstrip-item-btn" onclick="setProjectImg('letyouknow', 2)" aria-label="View Screen 2: Choose Make, Model & Trim"><img src="assets/letyouknow-2.webp" alt="LetYouKnow Make Model Trim Screen 2"></button>
+                  <button class="filmstrip-item-btn" onclick="setProjectImg('letyouknow', 3)" aria-label="View Screen 3: Explore New Car Details"><img src="assets/letyouknow-3.webp" alt="LetYouKnow Car Details Screen 3"></button>
+                  <button class="filmstrip-item-btn" onclick="setProjectImg('letyouknow', 4)" aria-label="View Screen 4: Bid Your Own Lower Price"><img src="assets/letyouknow-4.webp" alt="LetYouKnow Price Bidding Screen 4"></button>
+                  <button class="filmstrip-item-btn" onclick="setProjectImg('letyouknow', 5)" aria-label="View Screen 5: Get an Instant Result"><img src="assets/letyouknow-5.webp" alt="LetYouKnow Instant Result Screen 5"></button>
+                </div>
+                <button class="filmstrip-arrow-btn" onclick="nextProjectImg('letyouknow')" title="Next Screen" aria-label="Next Screen">›</button>
+              </div>
+            </div>
+
+            <!-- Right: Details -->
+            <div class="case-card-panel">
+              <svg class="auto-silhouette-accent" viewBox="0 0 220 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M18 42C24 42 32 32 54 24C74 17 108 14 134 18C152 21 168 29 186 33C198 35 206 39 206 44H174C174 37 168 32 161 32C154 32 148 37 148 44H68C68 37 62 32 55 32C48 32 42 37 42 44H14C14 42.8 15.8 42 18 42Z" stroke="#3985CB" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="55" cy="44" r="9" stroke="#3985CB" stroke-width="2.2"/>
+                <circle cx="161" cy="44" r="9" stroke="#3985CB" stroke-width="2.2"/>
+              </svg>
+              <div class="case-badge-pill">🚗 Automotive Technology / Car Marketplace • "Your Price. Instant Answer."</div>
+              <h3 class="case-title">LetYouKnow – Bid On New Cars</h3>
+              <p class="case-paragraph">
+                LetYouKnow is an innovative new-car marketplace application that allows buyers to search for brand-new vehicles, configure their preferred make, model and trim, and submit their own price bids. Users can receive instant bid results while maintaining anonymity until a bid is accepted.
+              </p>
+
+              <div class="case-features-container">
+                <h5>Key Capabilities</h5>
+                <ul class="case-features-list">
+                  <li><span class="case-check">✓</span> Search brand-new vehicles</li>
+                  <li><span class="case-check">✓</span> Search by make, model and trim</li>
+                  <li><span class="case-check">✓</span> Vehicle configuration and details</li>
+                  <li><span class="case-check">✓</span> Location-based vehicle search</li>
+                  <li><span class="case-check">✓</span> Custom price bidding</li>
+                  <li><span class="case-check">✓</span> Instant bid results</li>
+                  <li><span class="case-check">✓</span> Anonymous bidding experience</li>
+                  <li><span class="case-check">✓</span> Vehicle reservation after an accepted bid</li>
+                  <li><span class="case-check">✓</span> Optional vehicle delivery where available</li>
+                </ul>
+              </div>
+
+              <div class="case-actions-row">
+                <a href="https://play.google.com/store/apps/details?id=com.letyouknow" target="_blank" rel="noopener" class="btn-store-badge play">
+                  Google Play ↗
+                </a>
+                <a href="https://apps.apple.com/us/app/letyouknow-bid-on-new-cars/id1605537332" target="_blank" rel="noopener" class="btn-store-badge apple">
+                  App Store ↗
+                </a>
+              </div>
+            </div>
+          </article>
+
         </div>
 
       </div>
     </section>
 
-    <section class="section-wrap" id="expertise">
+    <!-- =========================================================================
+         ALBIORIX AT A GLANCE (PORTFOLIO HIGHLIGHTS)
+         ========================================================================= -->
+    <section class="glance-section" id="glance" aria-label="Albiorix at a Glance">
       <div class="container">
-        
-        <div class="section-header-block">
-          <span class="section-eyebrow">02 / CORE EXPERTISE</span>
-          <h2 class="section-headline">Mastered Across Platforms. Engineered for Precision.</h2>
+        <div class="glance-strip-shell">
+          <div class="glance-header">
+            <h2 class="glance-title">Albiorix at a Glance</h2>
+            <span class="glance-eyebrow">PORTFOLIO HIGHLIGHTS</span>
+          </div>
+
+          <div class="glance-grid">
+            <div class="glance-stat-item accent-red">
+              <div class="glance-num" data-target="728" data-suffix="+">728+</div>
+              <div class="glance-label">Digital Projects Completed</div>
+            </div>
+
+            <div class="glance-stat-item">
+              <div class="glance-num" data-target="68" data-suffix="+">68+</div>
+              <div class="glance-label">AI Solutions Delivered</div>
+            </div>
+
+            <div class="glance-stat-item accent-red">
+              <div class="glance-num" data-target="81" data-suffix="+">81+</div>
+              <div class="glance-label">Seasoned Developers</div>
+            </div>
+
+            <div class="glance-stat-item">
+              <div class="glance-num" data-target="11" data-suffix="+">11+</div>
+              <div class="glance-label">Years of Experience</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-wrap expertise-ecosystem-section" id="expertise">
+      <div class="eco-bg-grid" aria-hidden="true"></div>
+      <div class="container">
+
+        <div class="eco-header-wrap">
+          <span class="section-eyebrow">OUR ENGINEERING EXPERTISE</span>
+          <h2 class="section-headline">Engineering Digital Experiences<span class="eco-accent-dot">.</span></h2>
           <p class="section-subtitle">
-            We align architecture with performance thresholds, hardware access, user experience, and long-term maintainability.
+            From cross-platform innovation to native performance, we engineer mobile experiences built for real-world impact.
           </p>
         </div>
 
-        <div class="expertise-grid-2x2">
-          
-          <!-- Flutter -->
-          <div class="tech-spec-card">
-            <div class="tech-card-header">
-              <div class="tech-svg-box">
-                <svg viewBox="0 0 24 24" fill="none"><path d="M14.288 0h5.688L7.697 12.278l5.98 5.98-3.085 3.085L1.527 12.278 14.288 0z" fill="#02569B"/><path d="M14.288 24h5.688l-6.896-6.896-3.085 3.085L14.288 24z" fill="#0175C2"/><path d="M19.976 17.104l-3.085-3.085-3.812 3.812 3.085 3.085 3.812-3.812z" fill="#29B6F6"/></svg>
-              </div>
-              <span class="tech-category-pill">CROSS-PLATFORM 120 FPS</span>
-            </div>
-            <h3>Flutter Development</h3>
-            <p>High-refresh rendering with a unified Dart codebase. Ideal for products demanding pixel-perfect brand consistency, fluid 120 FPS animations, and rapid cross-platform velocity.</p>
-            <div class="spec-code-block">
-              <div><span class="key">Rendering:</span> <span class="val">Skia & Impeller Hardware Acceleration</span></div>
-              <div><span class="key">Architecture:</span> <span class="val">BLoC, Riverpod, Clean Architecture</span></div>
-              <div><span class="key">Native Channels:</span> <span class="val">Platform Channels & Dart FFI</span></div>
-            </div>
+        <!-- Interactive Ecosystem Selector -->
+        <div class="eco-filter-bar" role="toolbar" aria-label="Filter Engineering Disciplines">
+          <div class="eco-filter-pills">
+            <button type="button" class="eco-pill-btn active" onclick="focusEcoDiscipline('all', this)">All Ecosystem</button>
+            <button type="button" class="eco-pill-btn" onclick="focusEcoDiscipline('flutter', this)">Flutter</button>
+            <button type="button" class="eco-pill-btn" onclick="focusEcoDiscipline('react', this)">React Native</button>
+            <button type="button" class="eco-pill-btn" onclick="focusEcoDiscipline('ios', this)">Native iOS</button>
+            <button type="button" class="eco-pill-btn" onclick="focusEcoDiscipline('android', this)">Native Android</button>
           </div>
-
-          <!-- React Native -->
-          <div class="tech-spec-card">
-            <div class="tech-card-header">
-              <div class="tech-svg-box">
-                <svg viewBox="0 0 24 24" fill="none"><ellipse cx="12" cy="12" rx="10" ry="4.2" stroke="#61DAFB" stroke-width="1.6" transform="rotate(0 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4.2" stroke="#61DAFB" stroke-width="1.6" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4.2" stroke="#61DAFB" stroke-width="1.6" transform="rotate(120 12 12)"/><circle cx="12" cy="12" r="1.8" fill="#61DAFB"/></svg>
-              </div>
-              <span class="tech-category-pill">NEW ARCHITECTURE</span>
-            </div>
-            <h3>React Native Development</h3>
-            <p>Modern React Native engineering leveraging Fabric renderer, TurboModules (JSI), and strict TypeScript typing for seamless web/mobile logic sharing.</p>
-            <div class="spec-code-block">
-              <div><span class="key">Core Engine:</span> <span class="val">Hermes Engine (Precompiled Bytecode)</span></div>
-              <div><span class="key">Interop:</span> <span class="val">TurboModules & Fabric Native Bridge</span></div>
-              <div><span class="key">State Stack:</span> <span class="val">Zustand, React Query, Redux Toolkit</span></div>
-            </div>
+          <div class="eco-hub-status">
+            <span class="eco-pulse-dot"></span>
+            <span>CLICK ANY MODULE TO INSPECT</span>
           </div>
+        </div>
 
-          <!-- Native iOS -->
-          <div class="tech-spec-card">
-            <div class="tech-card-header">
-              <div class="tech-svg-box">
-                <svg viewBox="0 0 24 24" fill="none"><path d="M21.5 16.5c-1.2 2-3.2 4.2-5.4 4.2-1.8 0-2.4-1.1-4.5-1.1s-2.7 1.1-4.5 1.1c-2.2 0-4.4-2.4-5.6-4.6C-.3 11.8.8 6.5 4.6 6.3c1.9 0 3.3 1.2 4.4 1.2s2.6-1.2 4.6-1.2c1.7 0 3.8.7 5 2.4-4.2 2.3-3.5 8.1.9 9.8zM15.4 4.3C16.3 3.1 17 1.6 16.8 0c-1.4.1-3 1-3.9 2.1-.9 1-1.6 2.6-1.4 4.1 1.6.1 3-0.8 3.9-1.9z" fill="#F05138"/></svg>
+        <!-- Asymmetric Bento Grid -->
+        <div class="eco-bento-grid">
+
+          <!-- 01: FLUTTER DEVELOPMENT (Wide Lead Card) -->
+          <article class="eco-card eco-card-flutter" data-discipline="flutter" onclick="toggleEcoCard(this)">
+            <svg class="eco-pattern-circuit" viewBox="0 0 600 320" fill="none" aria-hidden="true">
+              <path d="M40 40 H220 L260 80 H560" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+              <path d="M120 280 H380 L420 240 H580" stroke="rgba(231,70,72,0.16)" stroke-width="1"/>
+              <circle cx="220" cy="40" r="3" fill="rgba(231,70,72,0.45)"/>
+              <circle cx="420" cy="240" r="3" fill="rgba(255,255,255,0.28)"/>
+            </svg>
+
+            <div>
+              <div class="eco-card-top">
+                <div class="eco-logo-stage" aria-label="Official Flutter Logo">
+                  <!-- Official Flutter Mark -->
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M14.314 0L2.3 12L6 15.7L21.684 0.013H14.314V0ZM14.328 11.072L7.857 17.53L14.328 24H21.7L15.24 17.54L21.7 11.072H14.328Z" fill="#F4F4F5"/>
+                  </svg>
+                </div>
+                <div class="eco-meta-right">
+                  <span class="eco-platform-tag">CROSS-PLATFORM • DART</span>
+                  <span class="eco-expand-hint">Specs <span class="eco-expand-chevron">▾</span></span>
+                </div>
               </div>
-              <span class="tech-category-pill">APPLE HIG PURITY</span>
-            </div>
-            <h3>Native iOS Development</h3>
-            <p>Bespoke iPhone and iPad applications engineered with modern Swift and SwiftUI. Deep hardware access to Apple Neural Engine, CoreData, HealthKit, and Metal graphics.</p>
-            <div class="spec-code-block">
-              <div><span class="key">Language:</span> <span class="val">Swift 6, SwiftUI & Combine</span></div>
-              <div><span class="key">APIs:</span> <span class="val">Metal, CoreML, WidgetKit, HealthKit</span></div>
-              <div><span class="key">Pattern:</span> <span class="val">MVVM-C & Clean Architecture</span></div>
-            </div>
-          </div>
 
-          <!-- Native Android -->
-          <div class="tech-spec-card">
-            <div class="tech-card-header">
-              <div class="tech-svg-box">
-                <svg viewBox="0 0 24 24" fill="none"><path d="M6 18c0 .55.45 1 1 1h1v3.5c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5V19h2v3.5c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5V19h1c.55 0 1-.45 1-1V8H6v10zM3.5 8C2.67 8 2 8.67 2 9.5v6c0 .83.67 1.5 1.5 1.5S5 16.33 5 15.5v-6C5 8.67 4.33 8 3.5 8zm17 0c-.83 0-1.5.67-1.5 1.5v6c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5v-6c0-.83-.67-1.5-1.5-1.5zm-4.97-5.84l1.3-1.3c.2-.2.2-.51 0-.71-.2-.2-.51-.2-.71 0l-1.48 1.48C13.62 1.23 12.44 1 11.19 1s-2.43.23-3.45.63L6.26.15c-.2-.2-.51-.2-.71 0-.2.2-.2.51 0 .71l1.3 1.3C5.16 3.18 4 4.96 4 7h16c0-2.04-1.16-3.82-3.47-4.84zM8.5 5c-.41 0-.75-.34-.75-.75s.34-.75.75-.75.75.34.75.75-.34.75-.75.75zm7 0c-.41 0-.75-.34-.75-.75s.34-.75.75-.75.75.34.75.75-.34.75-.75.75z" fill="#3DDC84"/></svg>
+              <div class="eco-card-body">
+                <h3 class="eco-card-title">Flutter Development</h3>
+                <p class="eco-card-desc">
+                  Build beautiful, high-performance cross-platform applications with a unified codebase.
+                </p>
               </div>
-              <span class="tech-category-pill">MATERIAL YOU</span>
             </div>
-            <h3>Native Android Development</h3>
-            <p>Resilient Android applications built with Kotlin and Jetpack Compose. Highly optimized for multi-device fragmentation, low battery consumption, and complex background tasks.</p>
-            <div class="spec-code-block">
-              <div><span class="key">Language:</span> <span class="val">Kotlin & Jetpack Compose UI</span></div>
-              <div><span class="key">Concurrency:</span> <span class="val">Coroutines, Flow, WorkManager</span></div>
-              <div><span class="key">Architecture:</span> <span class="val">Google Clean Architecture + Hilt</span></div>
-            </div>
-          </div>
 
+            <div>
+              <div class="eco-visual-panel">
+                <div class="eco-node-flow">
+                  <span class="eco-node-chip highlight">Unified Dart Core</span>
+                  <span class="eco-node-arrow">→</span>
+                  <span class="eco-node-chip">iOS App</span>
+                  <span class="eco-node-chip">Android App</span>
+                </div>
+              </div>
+              <div class="eco-drawer">
+                <div class="eco-drawer-inner">
+                  <div class="eco-drawer-content">
+                    <div><span class="eco-kv-key">Foundation:</span> <span class="eco-kv-val">Single Dart Codebase for iOS &amp; Android</span></div>
+                    <div><span class="eco-kv-key">UI Layer:</span> <span class="eco-kv-val">Custom Widget Tree &amp; Smooth Motion</span></div>
+                    <div><span class="eco-kv-key">Integration:</span> <span class="eco-kv-val">Platform Channels for Native Hardware Access</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 02: NATIVE iOS DEVELOPMENT (Compact Precision Card) -->
+          <article class="eco-card eco-card-ios" data-discipline="ios" onclick="toggleEcoCard(this)">
+            <svg class="eco-pattern-circuit" viewBox="0 0 400 320" fill="none" aria-hidden="true">
+              <circle cx="320" cy="60" r="90" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+              <circle cx="320" cy="60" r="140" stroke="rgba(231,70,72,0.12)" stroke-width="1" stroke-dasharray="4 6"/>
+            </svg>
+
+            <div>
+              <div class="eco-card-top">
+                <div class="eco-logo-stage" aria-label="Official Apple Logo">
+                  <!-- Official Apple Mark -->
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M18.71 19.5C17.88 20.74 17 21.95 15.66 21.97C14.32 22 13.89 21.18 12.37 21.18C10.84 21.18 10.37 21.95 9.1 22C7.79 22.05 6.8 20.68 5.96 19.47C4.25 17 2.94 12.45 4.7 9.39C5.57 7.87 7.13 6.91 8.82 6.88C10.1 6.86 11.32 7.75 12.1 7.75C12.89 7.75 14.37 6.68 15.92 6.84C16.57 6.87 18.39 7.1 19.56 8.82C19.47 8.88 17.39 10.1 17.41 12.63C17.44 15.65 20.06 16.66 20.09 16.67C20.06 16.74 19.67 18.11 18.71 19.5ZM13 3.5C13.73 2.67 14.94 2.04 15.94 2C16.07 3.17 15.6 4.35 14.9 5.19C14.21 6.04 13.07 6.7 11.95 6.61C11.8 5.46 12.36 4.26 13 3.5Z" fill="#F4F4F5"/>
+                  </svg>
+                </div>
+                <div class="eco-meta-right">
+                  <span class="eco-platform-tag">NATIVE • iOS &amp; iPadOS</span>
+                  <span class="eco-expand-hint">Specs <span class="eco-expand-chevron">▾</span></span>
+                </div>
+              </div>
+
+              <div class="eco-card-body">
+                <h3 class="eco-card-title">Native iOS Development</h3>
+                <p class="eco-card-desc">
+                  Deliver polished iPhone and iPad applications using Apple's native development ecosystem.
+                </p>
+              </div>
+            </div>
+
+            <div>
+              <div class="eco-visual-panel">
+                <div class="eco-node-flow">
+                  <span class="eco-node-chip highlight">Swift</span>
+                  <span class="eco-node-chip">SwiftUI</span>
+                  <span class="eco-node-chip">Apple Frameworks</span>
+                </div>
+              </div>
+              <div class="eco-drawer">
+                <div class="eco-drawer-inner">
+                  <div class="eco-drawer-content">
+                    <div><span class="eco-kv-key">Language:</span> <span class="eco-kv-val">Swift &amp; SwiftUI Declarative Interfaces</span></div>
+                    <div><span class="eco-kv-key">Targets:</span> <span class="eco-kv-val">iPhone &amp; iPad Native Experiences</span></div>
+                    <div><span class="eco-kv-key">Guidelines:</span> <span class="eco-kv-val">Apple Human Interface Standards</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 03: NATIVE ANDROID DEVELOPMENT (Compact Hardware Matrix Card) -->
+          <article class="eco-card eco-card-android" data-discipline="android" onclick="toggleEcoCard(this)">
+            <svg class="eco-pattern-circuit" viewBox="0 0 400 320" fill="none" aria-hidden="true">
+              <path d="M30 250 H160 L190 220 H370" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+              <path d="M40 90 H140 L170 120 H350" stroke="rgba(231,70,72,0.14)" stroke-width="1"/>
+              <rect x="186" y="216" width="8" height="8" rx="2" stroke="rgba(231,70,72,0.45)" stroke-width="1"/>
+            </svg>
+
+            <div>
+              <div class="eco-card-top">
+                <div class="eco-logo-stage" aria-label="Official Android Logo">
+                  <!-- Official Android Mark -->
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M6 18c0 .55.45 1 1 1h1v3.5c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5V19h2v3.5c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5V19h1c.55 0 1-.45 1-1V8H6v10zM3.5 8C2.67 8 2 8.67 2 9.5v6c0 .83.67 1.5 1.5 1.5S5 16.33 5 15.5v-6C5 8.67 4.33 8 3.5 8zm17 0c-.83 0-1.5.67-1.5 1.5v6c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5v-6c0-.83-.67-1.5-1.5-1.5zm-4.97-5.84l1.3-1.3c.2-.2.2-.51 0-.71-.2-.2-.51-.2-.71 0l-1.48 1.48C13.62 1.23 12.44 1 11.19 1s-2.43.23-3.45.63L6.26.15c-.2-.2-.51-.2-.71 0-.2.2-.2.51 0 .71l1.3 1.3C5.16 3.18 4 4.96 4 7h16c0-2.04-1.16-3.82-3.47-4.84zM8.5 5c-.41 0-.75-.34-.75-.75s.34-.75.75-.75.75.34.75.75-.34.75-.75.75zm7 0c-.41 0-.75-.34-.75-.75s.34-.75.75-.75.75.34.75.75-.34.75-.75.75z" fill="#F4F4F5"/>
+                  </svg>
+                </div>
+                <div class="eco-meta-right">
+                  <span class="eco-platform-tag">NATIVE • KOTLIN</span>
+                  <span class="eco-expand-hint">Specs <span class="eco-expand-chevron">▾</span></span>
+                </div>
+              </div>
+
+              <div class="eco-card-body">
+                <h3 class="eco-card-title">Native Android Development</h3>
+                <p class="eco-card-desc">
+                  Engineer robust Android applications optimized for the diverse Android device ecosystem.
+                </p>
+              </div>
+            </div>
+
+            <div>
+              <div class="eco-visual-panel">
+                <div class="eco-node-flow">
+                  <span class="eco-node-chip highlight">Kotlin</span>
+                  <span class="eco-node-chip">Jetpack</span>
+                </div>
+                <div class="eco-device-forms" aria-hidden="true" title="Adaptive screen form factors">
+                  <div class="eco-form-box eco-form-phone"></div>
+                  <div class="eco-form-box eco-form-fold"></div>
+                  <div class="eco-form-box eco-form-tablet"></div>
+                </div>
+              </div>
+              <div class="eco-drawer">
+                <div class="eco-drawer-inner">
+                  <div class="eco-drawer-content">
+                    <div><span class="eco-kv-key">Stack:</span> <span class="eco-kv-val">Kotlin &amp; Jetpack Compose Architecture</span></div>
+                    <div><span class="eco-kv-key">Coverage:</span> <span class="eco-kv-val">Adaptive Phone, Foldable &amp; Tablet Layouts</span></div>
+                    <div><span class="eco-kv-key">Services:</span> <span class="eco-kv-val">Reliable Background &amp; System APIs</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 04: REACT NATIVE DEVELOPMENT (Wide Modular Ecosystem Card) -->
+          <article class="eco-card eco-card-react" data-discipline="react" onclick="toggleEcoCard(this)">
+            <svg class="eco-pattern-circuit" viewBox="0 0 600 320" fill="none" aria-hidden="true">
+              <path d="M60 70 H260 L290 100 H540" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+              <path d="M90 250 H310 L350 210 H520" stroke="rgba(231,70,72,0.15)" stroke-width="1"/>
+              <circle cx="290" cy="100" r="3" fill="rgba(231,70,72,0.5)"/>
+              <circle cx="310" cy="250" r="3" fill="rgba(255,255,255,0.28)"/>
+            </svg>
+
+            <div>
+              <div class="eco-card-top">
+                <div class="eco-logo-stage" aria-label="Official React Native Logo">
+                  <!-- Official React Native Atom Mark -->
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <circle cx="12" cy="12" r="2.05" fill="#E74648"/>
+                    <ellipse cx="12" cy="12" rx="10.2" ry="4.1" stroke="#F4F4F5" stroke-width="1.35"/>
+                    <ellipse cx="12" cy="12" rx="10.2" ry="4.1" stroke="#F4F4F5" stroke-width="1.35" transform="rotate(60 12 12)"/>
+                    <ellipse cx="12" cy="12" rx="10.2" ry="4.1" stroke="#F4F4F5" stroke-width="1.35" transform="rotate(120 12 12)"/>
+                  </svg>
+                </div>
+                <div class="eco-meta-right">
+                  <span class="eco-platform-tag">CROSS-PLATFORM • JS / TS</span>
+                  <span class="eco-expand-hint">Specs <span class="eco-expand-chevron">▾</span></span>
+                </div>
+              </div>
+
+              <div class="eco-card-body">
+                <h3 class="eco-card-title">React Native Development</h3>
+                <p class="eco-card-desc">
+                  Create modern mobile experiences with reusable components and efficient cross-platform development.
+                </p>
+              </div>
+            </div>
+
+            <div>
+              <div class="eco-visual-panel">
+                <div class="eco-node-flow">
+                  <span class="eco-node-chip highlight">UI Components</span>
+                  <span class="eco-node-arrow">↔</span>
+                  <span class="eco-node-chip">Shared Logic</span>
+                  <span class="eco-node-arrow">↔</span>
+                  <span class="eco-node-chip">Native Modules</span>
+                </div>
+              </div>
+              <div class="eco-drawer">
+                <div class="eco-drawer-inner">
+                  <div class="eco-drawer-content">
+                    <div><span class="eco-kv-key">Architecture:</span> <span class="eco-kv-val">Modular Component Libraries &amp; TypeScript</span></div>
+                    <div><span class="eco-kv-key">Bridge:</span> <span class="eco-kv-val">Native Platform Modules &amp; APIs</span></div>
+                    <div><span class="eco-kv-key">Delivery:</span> <span class="eco-kv-val">Shared Business Logic Across iOS &amp; Android</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+        </div>
+
+        <!-- Bottom Brand Statement -->
+        <div class="eco-brand-statement">
+          <div class="eco-statement-text">
+            One Team. Multiple Technologies. <span>Powerful Mobile Experiences.</span>
+          </div>
+          <span class="eco-statement-tag">ALBIORIX MOBILE ECOSYSTEM</span>
         </div>
 
       </div>
@@ -2843,55 +4394,245 @@
     <!-- =========================================================================
          SECTION 4: DEVELOPMENT PROCESS (01 - 06 TIMELINE)
          ========================================================================= -->
-    <section class="section-wrap" id="process">
+    <section class="section-wrap journey-section" id="process">
       <div class="container">
-        
-        <div class="section-header-block">
-          <span class="section-eyebrow">03 / DEVELOPMENT JOURNEY</span>
-          <h2 class="section-headline">Structured from Discovery to Store Submission</h2>
-          <p class="section-subtitle">
-            Transparent milestones, bi-weekly testable deliverables, and strict quality gates ensure your product launches on schedule with zero production surprises.
-          </p>
+
+        <div class="journey-header-row">
+          <div class="journey-header-copy">
+            <span class="section-eyebrow">03 / DEVELOPMENT JOURNEY</span>
+            <h2 class="section-headline">From Vision to Reality<span>.</span></h2>
+            <p class="section-subtitle">
+              A structured journey from the first idea to a successful mobile product.
+            </p>
+          </div>
+          <div class="journey-stage-telemetry" aria-live="polite">
+            <span class="eco-pulse-dot"></span>
+            <span class="journey-telemetry-active" id="journeyTelemetryLabel"><span>01</span> / DISCOVER</span>
+          </div>
         </div>
 
-        <div class="process-timeline-grid">
-          
-          <div class="process-node-card">
-            <span class="step-number-tag">01 / DISCOVER</span>
-            <h4>Discover</h4>
-            <p>Deep dive into business goals, user personas, third-party API dependencies, and technical risk factors to outline a clear product backlog.</p>
+        <div class="journey-track-wrap" id="journeyTrackWrap">
+          <div class="journey-spine" aria-hidden="true">
+            <div class="journey-spine-fill" id="journeySpineFill"></div>
           </div>
 
-          <div class="process-node-card">
-            <span class="step-number-tag">02 / STRATEGIZE</span>
-            <h4>Strategize</h4>
-            <p>Define platform architecture (Cross-Platform vs. Native), database schemas, security compliance, and bi-weekly sprint velocity targets.</p>
-          </div>
+          <div class="journey-stages-grid">
 
-          <div class="process-node-card">
-            <span class="step-number-tag">03 / DESIGN</span>
-            <h4>Design</h4>
-            <p>Translate workflows into ergonomic mobile design systems, high-fidelity interactive Figma prototypes, and micro-interactions.</p>
-          </div>
+            <!-- 01 – DISCOVER -->
+            <article class="journey-stage stage-odd is-active is-in-view" data-step="1" data-label="01 — DISCOVER" onmouseenter="activateJourneyStage(1)" onclick="activateJourneyStage(1)">
+              <div class="journey-panel-slot">
+                <div class="journey-panel">
+                  <div class="journey-panel-head">
+                    <span class="journey-step-code">01 — DISCOVER</span>
+                  </div>
+                  <h3 class="journey-panel-title">Discover</h3>
+                  <p class="journey-panel-desc">
+                    Understand business goals, user requirements, target audience, product objectives and technical opportunities.
+                  </p>
+                  <div class="journey-extra-wrap">
+                    <div class="journey-extra-inner">
+                      <div class="journey-extra-pill"><span>Scope:</span> Goals • Requirements • Audience • Opportunities</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="journey-node-slot">
+                <div class="journey-node" aria-hidden="true">
+                  <svg class="icon-discover" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <circle class="scan-ring" cx="10.5" cy="10.5" r="6.5" stroke="#E74648"/>
+                    <g class="lens-group">
+                      <circle cx="10.5" cy="10.5" r="6" stroke="#F4F4F5"/>
+                      <path d="M20.5 20.5L15 15" stroke="#E74648" stroke-width="2"/>
+                    </g>
+                  </svg>
+                </div>
+              </div>
+              <div class="journey-number-slot" aria-hidden="true">
+                <div class="journey-big-num">01</div>
+                <div class="journey-phase-kicker">DISCOVER</div>
+              </div>
+            </article>
 
-          <div class="process-node-card">
-            <span class="step-number-tag">04 / DEVELOP</span>
-            <h4>Develop</h4>
-            <p>Agile two-week sprints with clean modular code, automated CI/CD pipeline builds, and continuous client testflight reviews.</p>
-          </div>
+            <!-- 02 – STRATEGIZE -->
+            <article class="journey-stage stage-even" data-step="2" data-label="02 — STRATEGIZE" onmouseenter="activateJourneyStage(2)" onclick="activateJourneyStage(2)">
+              <div class="journey-number-slot" aria-hidden="true">
+                <div class="journey-big-num">02</div>
+                <div class="journey-phase-kicker">STRATEGIZE</div>
+              </div>
+              <div class="journey-node-slot">
+                <div class="journey-node" aria-hidden="true">
+                  <svg class="icon-strategize" viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9.5 4.5a3.5 3.5 0 0 0-3.5 3.5c0 .7.2 1.3.5 1.8A3 3 0 0 0 5 15a3 3 0 0 0 3 3h1.5V4.5z" stroke="#F4F4F5"/>
+                    <path d="M14.5 4.5a3.5 3.5 0 0 1 3.5 3.5c0 .7-.2 1.3-.5 1.8A3 3 0 0 1 19 15a3 3 0 0 1-3 3h-1.5V4.5z" stroke="#F4F4F5"/>
+                    <path d="M10 10.5h4M10 14h4" stroke="rgba(244,244,245,0.45)" stroke-width="1.3"/>
+                    <circle class="brain-node node-1" cx="8" cy="8.5" r="1.4" fill="#E74648"/>
+                    <circle class="brain-node node-2" cx="16" cy="10.5" r="1.4" fill="#E74648"/>
+                    <circle class="brain-node node-3" cx="8.5" cy="14" r="1.4" fill="#E74648"/>
+                  </svg>
+                </div>
+              </div>
+              <div class="journey-panel-slot">
+                <div class="journey-panel">
+                  <div class="journey-panel-head">
+                    <span class="journey-step-code">02 — STRATEGIZE</span>
+                  </div>
+                  <h3 class="journey-panel-title">Strategize</h3>
+                  <p class="journey-panel-desc">
+                    Define the technology stack, mobile architecture, development roadmap and project delivery strategy.
+                  </p>
+                  <div class="journey-extra-wrap">
+                    <div class="journey-extra-inner">
+                      <div class="journey-extra-pill"><span>Focus:</span> Tech Stack • Architecture • Roadmap</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
 
-          <div class="process-node-card">
-            <span class="step-number-tag">05 / TEST</span>
-            <h4>Test</h4>
-            <p>End-to-end device lab QA across hundreds of real iOS and Android hardware models, network throttling checks, and security audits.</p>
-          </div>
+            <!-- 03 – DESIGN -->
+            <article class="journey-stage stage-odd" data-step="3" data-label="03 — DESIGN" onmouseenter="activateJourneyStage(3)" onclick="activateJourneyStage(3)">
+              <div class="journey-panel-slot">
+                <div class="journey-panel">
+                  <div class="journey-panel-head">
+                    <span class="journey-step-code">03 — DESIGN</span>
+                  </div>
+                  <h3 class="journey-panel-title">Design</h3>
+                  <p class="journey-panel-desc">
+                    Create intuitive user journeys, premium UI/UX designs, design systems and interactive prototypes.
+                  </p>
+                  <div class="journey-extra-wrap">
+                    <div class="journey-extra-inner">
+                      <div class="journey-extra-pill"><span>Output:</span> User Journeys • UI/UX • Prototypes</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="journey-node-slot">
+                <div class="journey-node" aria-hidden="true">
+                  <svg class="icon-design" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <path class="design-curve" d="M3.5 20.5c3.5-2 6.5 1 10.5-1" stroke="#E74648"/>
+                    <g class="design-pen">
+                      <path d="M14.5 5.5l4 4L9 19H5v-4l9.5-9.5z" stroke="#F4F4F5"/>
+                      <path d="M12.5 7.5l4 4" stroke="#E74648"/>
+                    </g>
+                  </svg>
+                </div>
+              </div>
+              <div class="journey-number-slot" aria-hidden="true">
+                <div class="journey-big-num">03</div>
+                <div class="journey-phase-kicker">DESIGN</div>
+              </div>
+            </article>
 
-          <div class="process-node-card">
-            <span class="step-number-tag">06 / DELIVER</span>
-            <h4>Deliver</h4>
-            <p>Complete Apple App Store and Google Play compliance review, staged rollout orchestration, and real-time crash monitoring telemetry.</p>
-          </div>
+            <!-- 04 – DEVELOP -->
+            <article class="journey-stage stage-even" data-step="4" data-label="04 — DEVELOP" onmouseenter="activateJourneyStage(4)" onclick="activateJourneyStage(4)">
+              <div class="journey-number-slot" aria-hidden="true">
+                <div class="journey-big-num">04</div>
+                <div class="journey-phase-kicker">DEVELOP</div>
+              </div>
+              <div class="journey-node-slot">
+                <div class="journey-node" aria-hidden="true">
+                  <svg class="icon-develop" viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <g class="code-brackets">
+                      <polyline points="8.5 7 3.5 12 8.5 17" stroke="#F4F4F5"/>
+                      <polyline points="15.5 7 20.5 12 15.5 17" stroke="#F4F4F5"/>
+                    </g>
+                    <line class="code-cursor" x1="12" y1="6.5" x2="12" y2="17.5" stroke="#E74648" stroke-width="2"/>
+                  </svg>
+                </div>
+              </div>
+              <div class="journey-panel-slot">
+                <div class="journey-panel">
+                  <div class="journey-panel-head">
+                    <span class="journey-step-code">04 — DEVELOP</span>
+                  </div>
+                  <h3 class="journey-panel-title">Develop</h3>
+                  <p class="journey-panel-desc">
+                    Build scalable mobile applications using Flutter, React Native, Native iOS and Native Android technologies.
+                  </p>
+                  <div class="journey-extra-wrap">
+                    <div class="journey-extra-inner">
+                      <div class="journey-extra-pill"><span>Platforms:</span> Flutter • React Native • iOS • Android</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
 
+            <!-- 05 – TEST -->
+            <article class="journey-stage stage-odd" data-step="5" data-label="05 — TEST" onmouseenter="activateJourneyStage(5)" onclick="activateJourneyStage(5)">
+              <div class="journey-panel-slot">
+                <div class="journey-panel">
+                  <div class="journey-panel-head">
+                    <span class="journey-step-code">05 — TEST</span>
+                  </div>
+                  <h3 class="journey-panel-title">Test</h3>
+                  <p class="journey-panel-desc">
+                    Perform functional testing, device compatibility checks, performance validation and quality assurance.
+                  </p>
+                  <div class="journey-extra-wrap">
+                    <div class="journey-extra-inner">
+                      <div class="journey-extra-pill"><span>Checks:</span> Functional • Compatibility • QA</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="journey-node-slot">
+                <div class="journey-node" aria-hidden="true">
+                  <svg class="icon-test" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <g class="test-bug">
+                      <path d="M9 8.5V7a3 3 0 0 1 6 0v1.5" stroke="#F4F4F5"/>
+                      <rect x="8" y="8.5" width="8" height="9" rx="4" stroke="#F4F4F5"/>
+                      <path d="M5.5 11.5H8M16 11.5h2.5M5 15h3M16 15h3M6.5 8l1.8 1.4M17.5 8l-1.8 1.4" stroke="#A5A5AA" stroke-width="1.5"/>
+                    </g>
+                    <line class="test-scan-line" x1="5" y1="12" x2="19" y2="12" stroke="#E74648" stroke-width="1.8"/>
+                    <path class="test-check" d="M7.5 12.5l3.2 3.2 6-6.5" stroke="#E74648" stroke-width="2.3"/>
+                  </svg>
+                </div>
+              </div>
+              <div class="journey-number-slot" aria-hidden="true">
+                <div class="journey-big-num">05</div>
+                <div class="journey-phase-kicker">TEST</div>
+              </div>
+            </article>
+
+            <!-- 06 – DELIVER -->
+            <article class="journey-stage stage-even" data-step="6" data-label="06 — DELIVER" onmouseenter="activateJourneyStage(6)" onclick="activateJourneyStage(6)">
+              <div class="journey-number-slot" aria-hidden="true">
+                <div class="journey-big-num">06</div>
+                <div class="journey-phase-kicker">DELIVER</div>
+              </div>
+              <div class="journey-node-slot">
+                <div class="journey-node" aria-hidden="true">
+                  <svg class="icon-deliver" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <g class="rocket-ship">
+                      <path d="M12.5 14.5l-3-3a21 21 0 0 1 2-4A12.5 12.5 0 0 1 21 3a12.5 12.5 0 0 1-4.5 9.5 21 21 0 0 1-4 2z" stroke="#F4F4F5"/>
+                      <circle cx="15.5" cy="8.5" r="1.2" fill="#E74648"/>
+                      <path d="M9.5 11.5l-2.5-.5-2 2 2.5 1.5M12.5 14.5l.5 2.5-2 2-1.5-2.5" stroke="#F4F4F5"/>
+                    </g>
+                    <path class="rocket-thrust" d="M6.5 16.5l-2.2 2.2M8 18.5l-1.5 1.5M5 15l-1.5 1.5" stroke="#E74648" stroke-width="1.9"/>
+                  </svg>
+                </div>
+              </div>
+              <div class="journey-panel-slot">
+                <div class="journey-panel">
+                  <div class="journey-panel-head">
+                    <span class="journey-step-code">06 — DELIVER</span>
+                  </div>
+                  <h3 class="journey-panel-title">Deliver</h3>
+                  <p class="journey-panel-desc">
+                    Prepare production builds, complete release processes and support deployment to Google Play and Apple App Store.
+                  </p>
+                  <div class="journey-extra-wrap">
+                    <div class="journey-extra-inner">
+                      <div class="journey-extra-pill"><span>Stores:</span> Google Play &amp; Apple App Store</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+          </div>
         </div>
 
       </div>
@@ -2936,19 +4677,156 @@
          ========================================================================= -->
     <section class="closing-section" id="contact">
       <div class="container">
-        
+
         <div class="closing-cta-card">
           <div class="closing-info">
             <span class="section-eyebrow" style="color:var(--albi-red-light)">READY TO SCALE?</span>
             <h2>Have an Idea Worth Building?</h2>
             <p>
-              Let's turn your vision into a powerful digital product. Connect directly with our mobile engineering leadership to discuss scope, platform choices, and delivery timelines.
+              Let's turn your vision into a powerful digital product. Share your project requirements below or connect directly with our mobile engineering leadership.
             </p>
           </div>
 
           <a href="https://www.albiorixtech.com/mobile-app-development/" target="_blank" rel="noopener" class="nav-cta-btn" style="font-size:16px; padding:18px 40px">
             <span>Explore All Services ↗</span>
           </a>
+        </div>
+
+        <!-- Company Info + Interactive Project Enquiry System -->
+        <div class="enquiry-layout-grid">
+
+          <!-- Left: Verified Company Contact Information -->
+          <div class="company-info-panel">
+            <div>
+              <div class="company-info-head">
+                <span class="section-eyebrow">CONTACT INFORMATION</span>
+                <h3>Albiorix Technology Pvt. Ltd.</h3>
+                <p>Reach out directly to discuss mobile product engineering, scoping, and delivery timelines.</p>
+              </div>
+
+              <div class="company-detail-list" style="margin-top:22px;">
+                <div class="company-detail-row">
+                  <span class="company-detail-label">Business Email</span>
+                  <div class="company-detail-val">
+                    <a href="mailto:sheetal.albiorix@gmail.com">sheetal.albiorix@gmail.com</a>
+                  </div>
+                </div>
+
+                <div class="company-detail-row">
+                  <span class="company-detail-label">Business Contact Number</span>
+                  <div class="company-detail-val">
+                    <a href="tel:+919909789956">+91 9909789956</a>
+                  </div>
+                </div>
+
+                <div class="company-detail-row">
+                  <span class="company-detail-label">Office Address</span>
+                  <div class="company-detail-val">
+                    712, Palak Prime, Iscon, Ambli Road, Opp. Hotel DoubleTree by Hilton, Sanidhya, Ahmedabad, Gujarat – 380058, India.
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="company-detail-row" style="background:rgba(231, 70, 72, 0.08); border-color:rgba(231, 70, 72, 0.28);">
+              <span class="company-detail-label">Direct Response Assurance</span>
+              <div class="company-detail-val" style="font-size:13px; color:#A5A5AA; font-weight:500;">
+                Enquiries submitted via this form are saved directly to our project database, with automatic notifications sent to our team.
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Project Enquiry Form -->
+          <div class="enquiry-form-panel">
+            <div class="enquiry-form-head">
+              <span class="section-eyebrow">PROJECT ENQUIRY</span>
+              <h3>Start Your Mobile Project</h3>
+              <p>Fields marked with <span style="color:#E74648;font-weight:700;">*</span> are required.</p>
+            </div>
+
+            <form id="enquiryForm" onsubmit="submitProjectEnquiry(event)" novalidate>
+              <!-- Anti-spam honeypot field -->
+              <input type="text" id="enqWebsite" name="website_url" class="enquiry-hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+              <div class="enquiry-form-grid">
+                <div class="enquiry-field">
+                  <label for="enqFullName">Full Name <span class="req-star">*</span></label>
+                  <input class="enquiry-input" type="text" id="enqFullName" name="fullName" placeholder="e.g., Alex Morgan" required maxlength="120">
+                </div>
+
+                <div class="enquiry-field">
+                  <label for="enqEmail">Business Email <span class="req-star">*</span></label>
+                  <input class="enquiry-input" type="email" id="enqEmail" name="email" placeholder="name@company.com" required maxlength="180">
+                </div>
+
+                <div class="enquiry-field">
+                  <label for="enqPhone">Mobile Number <span class="req-star">*</span></label>
+                  <input class="enquiry-input" type="tel" id="enqPhone" name="phone" placeholder="+91 98765 43210" required maxlength="30">
+                </div>
+
+                <div class="enquiry-field">
+                  <label for="enqCompany">Company Name <span class="opt-tag">(Optional)</span></label>
+                  <input class="enquiry-input" type="text" id="enqCompany" name="company" placeholder="Your Company / Startup" maxlength="150">
+                </div>
+
+                <div class="enquiry-field full-span">
+                  <label for="enqService">Service Required <span class="req-star">*</span></label>
+                  <select class="enquiry-select" id="enqService" name="service" required>
+                    <option value="">Select a service...</option>
+                    <option value="Mobile App Development">Mobile App Development</option>
+                    <option value="Flutter Development">Flutter Development</option>
+                    <option value="React Native Development">React Native Development</option>
+                    <option value="Native iOS Development">Native iOS Development</option>
+                    <option value="Native Android Development">Native Android Development</option>
+                    <option value="UI/UX Design">UI/UX Design</option>
+                    <option value="App Maintenance &amp; Support">App Maintenance &amp; Support</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
+
+                <div class="enquiry-field">
+                  <label for="enqBudget">Estimated Budget <span class="opt-tag">(Optional)</span></label>
+                  <select class="enquiry-select" id="enqBudget" name="budget">
+                    <option value="">Select Estimated Budget (Optional)</option>
+                    <option value="Not Decided Yet">Not Decided Yet</option>
+                    <option value="Under $5,000">Under $5,000</option>
+                    <option value="$5,000 – $10,000">$5,000 – $10,000</option>
+                    <option value="$10,000 – $25,000">$10,000 – $25,000</option>
+                    <option value="$25,000 – $50,000">$25,000 – $50,000</option>
+                    <option value="Above $50,000">Above $50,000</option>
+                  </select>
+                </div>
+
+                <div class="enquiry-field">
+                  <label for="enqTimeline">Project Timeline <span class="opt-tag">(Optional)</span></label>
+                  <select class="enquiry-select" id="enqTimeline" name="timeline">
+                    <option value="">Select Project Timeline (Optional)</option>
+                    <option value="Flexible">Flexible</option>
+                    <option value="ASAP">ASAP</option>
+                    <option value="Within 1 Month">Within 1 Month</option>
+                    <option value="1–3 Months">1–3 Months</option>
+                    <option value="3–6 Months">3–6 Months</option>
+                  </select>
+                </div>
+
+                <div class="enquiry-field full-span">
+                  <label for="enqDescription">Project Description <span class="req-star">*</span></label>
+                  <textarea class="enquiry-textarea" id="enqDescription" name="description" placeholder="Tell us about your mobile app idea, target platforms, or key goals..." required maxlength="4000"></textarea>
+                </div>
+              </div>
+
+              <div class="enquiry-submit-row">
+                <button type="submit" class="btn-submit-enquiry" id="enqSubmitBtn">
+                  <span id="enqSubmitBtnText">Submit Enquiry</span>
+                  <span>→</span>
+                </button>
+                <span class="enquiry-privacy-note">Protected against duplicate submissions.</span>
+              </div>
+
+              <div id="enquiryFeedback" class="enquiry-feedback" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+
         </div>
 
         <div class="contact-cards-row">
@@ -2995,6 +4873,12 @@
     <button class="lightbox-close" onclick="closeLightbox(null)">×</button>
     <img id="lightboxImg" class="lightbox-img" src="" alt="Full size preview">
   </div>
+
+  <!-- Firebase SDK & Configuration -->
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+  <script src="assets/firebase-config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 
   <!-- Interactive 3D Smartphone Carousel Engine -->
   <script>
@@ -3055,6 +4939,14 @@
         desc: "AI Gill is an AI-powered anxiety support application designed to help people understand anxiety, explore their thoughts and sensations, and access structured educational and practical support through conversational AI, guided practices and learning resources.",
         badges: ['Android & iOS', 'Conversational AI', 'Text & Voice Chat', 'Guided Practices'],
         caseAnchor: '#case-gill'
+      },
+      {
+        id: 'letyouknow',
+        title: 'LetYouKnow – Bid On New Cars',
+        category: 'Automotive Technology / Car Marketplace',
+        desc: "LetYouKnow is an innovative new-car marketplace application that allows buyers to search for brand-new vehicles, configure their preferred make, model and trim, and submit their own price bids. Users can receive instant bid results while maintaining anonymity until a bid is accepted.",
+        badges: ['Android & iOS', 'Custom Price Bidding', 'Instant Bid Results', 'Anonymous Bidding'],
+        caseAnchor: '#case-letyouknow'
       }
     ];
 
@@ -3206,7 +5098,8 @@
       barbri: 1,
       uyr: 1,
       crunch: 1,
-      gill: 1
+      gill: 1,
+      letyouknow: 1
     };
 
     const projectScreenCounts = {
@@ -3216,7 +5109,8 @@
       barbri: 5,
       uyr: 5,
       crunch: 5,
-      gill: 4
+      gill: 4,
+      letyouknow: 5
     };
 
     function setProjectImg(app, idx) {
@@ -3261,7 +5155,7 @@
     }
 
     // Touch Swipe on Showcase Live Smartphone Mockups
-    ['daisy', 'konga', 'ground', 'barbri', 'uyr', 'crunch', 'gill'].forEach(app => {
+    ['daisy', 'konga', 'ground', 'barbri', 'uyr', 'crunch', 'gill', 'letyouknow'].forEach(app => {
       const section = document.getElementById('case-' + app);
       if (!section) return;
       const mockup = section.querySelector('.live-device-mockup, .showcase-device-frame');
@@ -3419,10 +5313,488 @@
       update3DCarousel();
 
       // Initialize Showcase project main screens & active thumbnails
-      ['daisy', 'konga', 'ground', 'barbri', 'uyr', 'crunch', 'gill'].forEach(app => {
+      ['daisy', 'konga', 'ground', 'barbri', 'uyr', 'crunch', 'gill', 'letyouknow'].forEach(app => {
         setProjectImg(app, 1);
       });
     });
+
+    // Interactive Engineering Ecosystem Controls
+    function toggleEcoCard(cardEl) {
+      if (!cardEl) return;
+      const wasExpanded = cardEl.classList.contains('is-expanded');
+      document.querySelectorAll('.eco-card').forEach(c => c.classList.remove('is-expanded'));
+      if (!wasExpanded) {
+        cardEl.classList.add('is-expanded');
+      }
+    }
+
+    function focusEcoDiscipline(discipline, btnEl) {
+      document.querySelectorAll('.eco-pill-btn').forEach(b => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+
+      const cards = document.querySelectorAll('.eco-card');
+      cards.forEach(card => {
+        const match = card.getAttribute('data-discipline') === discipline;
+        if (discipline === 'all') {
+          card.classList.remove('is-active', 'is-dimmed', 'is-expanded');
+        } else {
+          card.classList.toggle('is-active', match);
+          card.classList.toggle('is-dimmed', !match);
+          card.classList.toggle('is-expanded', match);
+        }
+      });
+    }
+
+
+    // Interactive Development Journey (From Vision to Reality)
+    function activateJourneyStage(stepNum) {
+      const wrap = document.getElementById('journeyTrackWrap');
+      const labelEl = document.getElementById('journeyTelemetryLabel');
+      const stages = document.querySelectorAll('.journey-stage');
+      if (!wrap || !stages.length) return;
+
+      const pct = Math.max(0, Math.min(100, ((stepNum - 1) / 5) * 100));
+      wrap.style.setProperty('--journey-progress', pct + '%');
+
+      stages.forEach(st => {
+        const s = Number(st.getAttribute('data-step'));
+        st.classList.toggle('is-active', s === stepNum);
+        st.classList.toggle('is-reached', s <= stepNum);
+        if (s === stepNum && labelEl) {
+          const text = st.getAttribute('data-label') || ('0' + s);
+          const parts = text.split(' — ');
+          labelEl.innerHTML = '<span>' + parts[0] + '</span> / ' + (parts[1] || '');
+        }
+      });
+    }
+
+    (function initJourneyScrollInteractions() {
+      const section = document.getElementById('process');
+      const wrap = document.getElementById('journeyTrackWrap');
+      const stages = document.querySelectorAll('.journey-stage');
+      if (!section || !wrap || !stages.length) return;
+
+      let userInteracting = false;
+      wrap.addEventListener('mouseenter', () => { userInteracting = true; });
+      wrap.addEventListener('mouseleave', () => { userInteracting = false; });
+
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-in-view');
+            }
+          });
+        }, { threshold: 0.25 });
+        stages.forEach(st => observer.observe(st));
+      } else {
+        stages.forEach(st => st.classList.add('is-in-view'));
+      }
+
+      let ticking = false;
+      function updateProgressOnScroll() {
+        ticking = false;
+        if (userInteracting) return;
+        const rect = section.getBoundingClientRect();
+        const vh = window.innerHeight || 800;
+        const start = vh * 0.78;
+        const end = vh * 0.22;
+        const raw = (start - rect.top) / (start - end + rect.height * 0.35);
+        const clamped = Math.max(0, Math.min(1, raw));
+        const activeStep = Math.min(6, Math.max(1, Math.round(clamped * 5) + 1));
+        activateJourneyStage(activeStep);
+      }
+
+      window.addEventListener('scroll', () => {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(updateProgressOnScroll);
+        }
+      }, { passive: true });
+    })();
+
+
+    // Albiorix at a Glance — Viewport Count-Up Animation
+    (function initGlanceCounters() {
+      const section = document.getElementById('glance');
+      if (!section) return;
+      const counters = section.querySelectorAll('.glance-num[data-target]');
+      if (!counters.length) return;
+
+      const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let hasAnimated = false;
+
+      function formatCounterValue(el, val) {
+        const suffix = el.getAttribute('data-suffix') || '';
+        const pad = Number(el.getAttribute('data-pad') || 0);
+        const numStr = pad > 0 ? String(val).padStart(pad, '0') : String(val);
+        return numStr + suffix;
+      }
+
+      function runCountUp() {
+        if (hasAnimated) return;
+        hasAnimated = true;
+        section.classList.add('is-visible');
+
+        if (reducedMotion) {
+          counters.forEach(el => {
+            const target = Number(el.getAttribute('data-target')) || 0;
+            el.textContent = formatCounterValue(el, target);
+          });
+          return;
+        }
+
+        const duration = 1000;
+        const startTime = performance.now();
+
+        function tick(now) {
+          const progress = Math.min(1, (now - startTime) / duration);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          counters.forEach(el => {
+            const target = Number(el.getAttribute('data-target')) || 0;
+            const current = Math.round(eased * target);
+            el.textContent = formatCounterValue(el, current);
+          });
+          if (progress < 1) {
+            requestAnimationFrame(tick);
+          }
+        }
+        requestAnimationFrame(tick);
+      }
+
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              runCountUp();
+              observer.disconnect();
+            }
+          });
+        }, { threshold: 0.25 });
+        observer.observe(section);
+      } else {
+        runCountUp();
+      }
+    })();
+
+
+    // =========================================================================
+    // FIREBASE SPARK (FIRESTORE) + EMAILJS PROJECT ENQUIRY SYSTEM
+    // =========================================================================
+    const EMAILJS_SERVICE_ID = 'service_w3q54hh';
+    const EMAILJS_ADMIN_TEMPLATE_ID = 'template_p4vqygj';
+    const EMAILJS_CLIENT_TEMPLATE_ID = 'template_e8yyxv9';
+    const EMAILJS_PUBLIC_KEY = 'ujU8PPYsvWz9Gkviu';
+
+    // Modular-compatible Firebase Web SDK helpers (works over both https:// and file:///)
+    function initializeApp(config) {
+      return (!firebase.apps || !firebase.apps.length)
+        ? firebase.initializeApp(config)
+        : firebase.app();
+    }
+    function getFirestore(app) {
+      return firebase.firestore(app);
+    }
+    function collection(db, name) {
+      return db.collection(name);
+    }
+    function addDoc(colRef, data) {
+      return colRef.add(data);
+    }
+    function serverTimestamp() {
+      return firebase.firestore.FieldValue.serverTimestamp();
+    }
+
+    let isSubmittingEnquiry = false;
+    let firebaseDbInstance = null;
+    let emailJsInitialized = false;
+
+    function getFirestoreDb() {
+      if (firebaseDbInstance) return firebaseDbInstance;
+      const cfg = window.ALBIORIX_FIREBASE_CONFIG || {
+        apiKey: "AIzaSyDiAYJviAS9TEC7CNfITl6nH0hilzOu6NQ",
+        authDomain: "albiorixmobileportfolio.firebaseapp.com",
+        projectId: "albiorixmobileportfolio",
+        storageBucket: "albiorixmobileportfolio.firebasestorage.app",
+        messagingSenderId: "976150553044",
+        appId: "1:976150553044:web:65e45b5d4ee1bb5e87f641",
+        measurementId: "G-4001G4WG4F"
+      };
+      if (typeof firebase === 'undefined' || !firebase.firestore) {
+        return null;
+      }
+      const app = initializeApp(cfg);
+      firebaseDbInstance = getFirestore(app);
+      return firebaseDbInstance;
+    }
+
+    function ensureEmailJsInit() {
+      if (typeof emailjs === 'undefined' || !emailjs.send) return false;
+      if (!emailJsInitialized && typeof emailjs.init === 'function') {
+        emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
+        emailJsInitialized = true;
+      }
+      return true;
+    }
+
+    function computeEnquiryFingerprint(str) {
+      let hash = 2166136261;
+      for (let i = 0; i < str.length; i++) {
+        hash ^= str.charCodeAt(i);
+        hash = Math.imul(hash, 16777619);
+      }
+      return (hash >>> 0).toString(16).padStart(8, '0');
+    }
+
+    function escapeFeedbackHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    function showEnquiryFeedback(type, messageHtml) {
+      const box = document.getElementById('enquiryFeedback');
+      if (!box) return;
+      box.className = 'enquiry-feedback ' + (type === 'success' ? 'is-success' : 'is-error');
+      box.innerHTML = messageHtml;
+    }
+
+    async function submitProjectEnquiry(event) {
+      event.preventDefault();
+      if (isSubmittingEnquiry) return;
+
+      // Client-side honeypot field against automated bot submissions
+      const hpEl = document.getElementById('enqWebsite');
+      if (hpEl && hpEl.value.trim() !== '') {
+        return;
+      }
+
+      const name = (document.getElementById('enqFullName')?.value || '').trim();
+      const email = (document.getElementById('enqEmail')?.value || '').trim();
+      const phone = (document.getElementById('enqPhone')?.value || '').trim();
+      const company = (document.getElementById('enqCompany')?.value || '').trim();
+      const service = (document.getElementById('enqService')?.value || '').trim();
+      const budget = (document.getElementById('enqBudget')?.value || '').trim();
+      const timeline = (document.getElementById('enqTimeline')?.value || '').trim();
+      const message = (document.getElementById('enqDescription')?.value || '').trim();
+
+      // Input validation matching Firestore rules
+      if (name.length < 2 || name.length > 120) {
+        showEnquiryFeedback('error', 'Please enter your full name (2 to 120 characters).');
+        return;
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 180) {
+        showEnquiryFeedback('error', 'Please enter a valid business email address.');
+        return;
+      }
+      const phoneDigits = phone.replace(/[^0-9+]/g, '');
+      if (phoneDigits.length < 7 || phone.length > 30) {
+        showEnquiryFeedback('error', 'Please enter a valid mobile number (7 to 30 characters).');
+        return;
+      }
+      if (company.length > 150) {
+        showEnquiryFeedback('error', 'Company name must be 150 characters or fewer.');
+        return;
+      }
+      if (!service) {
+        showEnquiryFeedback('error', 'Please select the service required.');
+        return;
+      }
+      if (message.length < 10 || message.length > 4000) {
+        showEnquiryFeedback('error', 'Please provide a project description (10 to 4000 characters).');
+        return;
+      }
+
+      // Duplicate submission protection within a 10-minute client session window
+      const fingerprint = computeEnquiryFingerprint([email.toLowerCase(), service, message.toLowerCase()].join('|'));
+      const timeWindowBucket = Math.floor(Date.now() / (10 * 60 * 1000));
+      const dedupeKey = fingerprint + '_' + timeWindowBucket;
+      try {
+        if (sessionStorage.getItem('albiorix_last_enquiry') === dedupeKey) {
+          showEnquiryFeedback('error', 'This enquiry was already submitted recently. Our team will get back to you shortly.');
+          return;
+        }
+      } catch (e) {}
+
+      const db = getFirestoreDb();
+      if (!db) {
+        showEnquiryFeedback(
+          'error',
+          'Database connection could not be initialized. Please check your network connection or email <a href="mailto:sheetal.albiorix@gmail.com" style="color:#F4F4F5;text-decoration:underline;">sheetal.albiorix@gmail.com</a>.'
+        );
+        return;
+      }
+
+      const submitBtn = document.getElementById('enqSubmitBtn');
+      const submitBtnText = document.getElementById('enqSubmitBtnText');
+      isSubmittingEnquiry = true;
+      if (submitBtn) submitBtn.disabled = true;
+      if (submitBtnText) submitBtnText.textContent = 'Submitting...';
+
+      let savedDocRef = null;
+      try {
+        const enquiryDoc = {
+          name: name,
+          email: email,
+          phone: phone,
+          company: company,
+          service: service,
+          budget: budget,
+          timeline: timeline,
+          message: message,
+          status: 'New',
+          source: 'Website',
+          createdAt: serverTimestamp()
+        };
+
+        // Step 1: Save enquiry to Firestore first using addDoc & serverTimestamp
+        savedDocRef = await addDoc(collection(db, 'project_enquiries'), enquiryDoc);
+
+        try {
+          sessionStorage.setItem('albiorix_last_enquiry', dedupeKey);
+        } catch (e) {}
+
+        // Reset form immediately after confirmed database save
+        const formEl = document.getElementById('enquiryForm');
+        if (formEl) formEl.reset();
+      } catch (dbErr) {
+        const code = dbErr && dbErr.code ? dbErr.code : '';
+        if (code === 'permission-denied') {
+          showEnquiryFeedback('error', 'Submission rejected by Firestore security rules. Please check all required fields and try again.');
+        } else {
+          showEnquiryFeedback('error', 'Unable to save your enquiry right now. Please try again or email <a href="mailto:sheetal.albiorix@gmail.com" style="color:#F4F4F5;text-decoration:underline;">sheetal.albiorix@gmail.com</a>.');
+        }
+        isSubmittingEnquiry = false;
+        if (submitBtn) submitBtn.disabled = false;
+        if (submitBtnText) submitBtnText.textContent = 'Submit Enquiry';
+        return;
+      }
+
+      // Step 2: Only after successful Firestore save, send Admin & Client emails independently via EmailJS
+      const createdAtReadable = new Date().toLocaleString('en-IN', {
+        timeZone: 'Asia/Kolkata',
+        dateStyle: 'medium',
+        timeStyle: 'short'
+      }) + ' IST';
+
+      const diagnostics = [];
+      let adminDelivered = false;
+      let clientDelivered = false;
+      let limitHit = false;
+
+      function recordEmailDiagnostic(role, templateId, phase, status, text, paramKeys) {
+        const entry = {
+          role: role,
+          serviceId: EMAILJS_SERVICE_ID,
+          templateId: templateId,
+          paramKeys: paramKeys || [],
+          phase: phase, // 'pre-request' | 'api-response' | 'accepted'
+          status: status,
+          text: text
+        };
+        diagnostics.push(entry);
+        window.ALBIORIX_EMAIL_DIAGNOSTICS = diagnostics;
+        if (phase !== 'accepted') {
+          console.error('[Albiorix EmailJS Diagnostic]', entry);
+        }
+      }
+
+      async function sendEmailSafely(role, templateId, params) {
+        const paramKeys = Object.keys(params || {});
+        if (!ensureEmailJsInit()) {
+          recordEmailDiagnostic(role, templateId, 'pre-request', 0, 'EmailJS SDK not loaded or emailjs.send unavailable', paramKeys);
+          return { ok: false, phase: 'pre-request', status: 0, text: 'EmailJS SDK not loaded' };
+        }
+        try {
+          const resp = await emailjs.send(EMAILJS_SERVICE_ID, templateId, params, { publicKey: EMAILJS_PUBLIC_KEY });
+          recordEmailDiagnostic(role, templateId, 'accepted', resp && resp.status ? resp.status : 200, resp && resp.text ? resp.text : 'OK', paramKeys);
+          return { ok: true, phase: 'accepted', status: resp && resp.status ? resp.status : 200, text: resp && resp.text ? resp.text : 'OK' };
+        } catch (err) {
+          const hasHttpStatus = err && typeof err.status === 'number' && err.status > 0;
+          const phase = hasHttpStatus ? 'api-response' : 'pre-request';
+          const status = err && typeof err.status === 'number' ? err.status : 0;
+          const text = (err && err.text) || (err && err.message) || (typeof err === 'string' ? err : 'Request failed');
+          recordEmailDiagnostic(role, templateId, phase, status, text, paramKeys);
+          return { ok: false, phase: phase, status: status, text: text };
+        }
+      }
+
+      const adminParams = {
+        name: name,
+        email: email,
+        phone: phone,
+        company: company || 'Not provided',
+        service: service,
+        budget: budget || 'Not provided',
+        timeline: timeline || 'Not provided',
+        message: message,
+        created_at: createdAtReadable
+      };
+      const clientParams = {
+        name: name,
+        email: email
+      };
+
+      const [adminOutcome, clientOutcome] = await Promise.all([
+        sendEmailSafely('admin', EMAILJS_ADMIN_TEMPLATE_ID, adminParams),
+        sendEmailSafely('client', EMAILJS_CLIENT_TEMPLATE_ID, clientParams)
+      ]);
+
+      adminDelivered = adminOutcome.ok;
+      clientDelivered = clientOutcome.ok;
+      if (adminOutcome.status === 429 || clientOutcome.status === 429) {
+        limitHit = true;
+      }
+
+      const safeName = escapeFeedbackHtml(name);
+      const safeEmail = escapeFeedbackHtml(email);
+      const refId = escapeFeedbackHtml(savedDocRef.id);
+
+      if (adminDelivered && clientDelivered) {
+        showEnquiryFeedback(
+          'success',
+          '<strong>Enquiry Saved Successfully!</strong><br>Thank you, ' + safeName +
+          '. Your enquiry has been saved (Reference ID: <code>' + refId +
+          '</code>), our team has been notified, and a confirmation email has been sent to <strong>' + safeEmail + '</strong>.'
+        );
+      } else {
+        const emailNoteParts = [];
+        if (!adminDelivered) {
+          emailNoteParts.push(
+            'Admin notification email failed (' +
+            escapeFeedbackHtml(adminOutcome.phase) +
+            (adminOutcome.status ? ' HTTP ' + adminOutcome.status : '') +
+            ': ' + escapeFeedbackHtml(adminOutcome.text) + ').'
+          );
+        }
+        if (!clientDelivered) {
+          emailNoteParts.push(
+            'Client confirmation email failed (' +
+            escapeFeedbackHtml(clientOutcome.phase) +
+            (clientOutcome.status ? ' HTTP ' + clientOutcome.status : '') +
+            ': ' + escapeFeedbackHtml(clientOutcome.text) + ').'
+          );
+        }
+        if (limitHit) {
+          emailNoteParts.push('Monthly EmailJS request limit may have been reached.');
+        }
+
+        showEnquiryFeedback(
+          'success',
+          '<strong>Enquiry Saved!</strong><br>Thank you, ' + safeName +
+          '. Your project enquiry was safely saved in our database (Reference ID: <code>' + refId +
+          '</code>), but email delivery failed:<br><span style="font-size:12.5px;color:#FDE68A;">' +
+          emailNoteParts.join('<br>') +
+          '</span><br>You can also contact us directly at <a href="mailto:sheetal.albiorix@gmail.com" style="color:#D1FAE5;text-decoration:underline;">sheetal.albiorix@gmail.com</a> or +91 9909789956.'
+        );
+      }
+
+      isSubmittingEnquiry = false;
+      if (submitBtn) submitBtn.disabled = false;
+      if (submitBtnText) submitBtnText.textContent = 'Submit Enquiry';
+    }
+
 </script>
 
 </body>
