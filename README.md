@@ -7,8 +7,8 @@ Official 3D interactive mobile product showcase for **Albiorix Technology Pvt Lt
 ## Live Demo & Highlights
 
 - **Visit Live Site:** [https://albiorixmobileportfolio.web.app](https://albiorixmobileportfolio.web.app)
-- **Interactive 3D Hero Carousel:** 3-smartphone 3D stage featuring 8 mobile case studies with drag, click, arrow, and pagination controls.
-- **8 Portfolio Case Studies:** *Daisy / Snappoo*, *Konga*, *Ground News*, *BARBRI Study Plan*, *UYR Doctors*, *Crunch Fitness*, *GILL*, and *LetYouKnow*, complete with multi-screen switchers and fullscreen screenshot lightbox previews.
+- **Interactive 3D Hero Carousel:** 3-smartphone 3D stage featuring 7 mobile case studies with drag, click, arrow, and pagination controls.
+- **8 Portfolio Case Studies:** *Daisy / Snappoo*, *Konga*, *Ground News*, *BARBRI Study Plan*, *UYR Doctors* (case overview & store links), *Crunch Fitness*, *GILL*, and *LetYouKnow*, with multi-screen switchers and fullscreen screenshot lightbox previews.
 - **Engineering Ecosystem & Process:** Interactive capability cards across Flutter, React Native, Native iOS, and Native Android, plus a 6-stage delivery timeline (*Discover → Strategize → Design → Develop → Test → Delivery*).
 - **Project Enquiry System:** Real-time inline validation saving enquiries to Firebase Cloud Firestore (`project_enquiries` on the Spark plan) with automated admin and client emails via EmailJS.
 

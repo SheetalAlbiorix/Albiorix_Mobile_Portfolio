@@ -3212,6 +3212,16 @@
       --case-glow: rgba(231, 70, 72, 0.28);
       --case-border: rgba(231, 70, 72, 0.35);
     }
+    #case-uyr.showcase-grid-bespoke {
+      grid-template-columns: 1fr;
+    }
+    @media (min-width: 768px) {
+      #case-uyr .case-features-list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px 24px;
+      }
+    }
     #case-crunch {
       --case-accent: #8B5CF6;
       --case-accent-subtle: rgba(139, 92, 246, 0.12);
@@ -4177,7 +4187,7 @@
               </div>
             </div>
 
-            <!-- Phone 4: UYR Doctors -->
+            <!-- Phone 4: CRUNCH – Money Manager -->
             <div class="carousel-phone-item pos-hidden" id="phone-4" onclick="handlePhoneClick(4)">
               <div class="phone-chassis">
                 <div class="phone-glass-glare"></div>
@@ -4185,13 +4195,13 @@
                   <div class="island-camera-lens"></div>
                 </div>
                 <div class="phone-display">
-                  <img id="carousel-img-4" src="assets/uyr-1.webp" alt="UYR Doctors Mobile App">
+                  <img id="carousel-img-4" src="assets/crunch-1.webp" alt="CRUNCH – Money Manager Mobile App">
                 </div>
-                <div class="phone-floating-tag">UYR Doctors</div>
+                <div class="phone-floating-tag">CRUNCH – Money Manager</div>
               </div>
             </div>
 
-            <!-- Phone 5: CRUNCH – Money Manager -->
+            <!-- Phone 5: AI Gill -->
             <div class="carousel-phone-item pos-hidden" id="phone-5" onclick="handlePhoneClick(5)">
               <div class="phone-chassis">
                 <div class="phone-glass-glare"></div>
@@ -4199,13 +4209,13 @@
                   <div class="island-camera-lens"></div>
                 </div>
                 <div class="phone-display">
-                  <img id="carousel-img-5" src="assets/crunch-1.webp" alt="CRUNCH – Money Manager Mobile App">
+                  <img id="carousel-img-5" src="assets/gill-1.webp" alt="AI Gill Mobile App">
                 </div>
-                <div class="phone-floating-tag">CRUNCH – Money Manager</div>
+                <div class="phone-floating-tag">AI Gill</div>
               </div>
             </div>
 
-            <!-- Phone 6: AI Gill -->
+            <!-- Phone 6: LetYouKnow – Bid On New Cars -->
             <div class="carousel-phone-item pos-hidden" id="phone-6" onclick="handlePhoneClick(6)">
               <div class="phone-chassis">
                 <div class="phone-glass-glare"></div>
@@ -4213,21 +4223,7 @@
                   <div class="island-camera-lens"></div>
                 </div>
                 <div class="phone-display">
-                  <img id="carousel-img-6" src="assets/gill-1.webp" alt="AI Gill Mobile App">
-                </div>
-                <div class="phone-floating-tag">AI Gill</div>
-              </div>
-            </div>
-
-            <!-- Phone 7: LetYouKnow – Bid On New Cars -->
-            <div class="carousel-phone-item pos-hidden" id="phone-7" onclick="handlePhoneClick(7)">
-              <div class="phone-chassis">
-                <div class="phone-glass-glare"></div>
-                <div class="phone-dynamic-island">
-                  <div class="island-camera-lens"></div>
-                </div>
-                <div class="phone-display">
-                  <img id="carousel-img-7" src="assets/letyouknow-1.webp" alt="LetYouKnow – Bid On New Cars Mobile App">
+                  <img id="carousel-img-6" src="assets/letyouknow-1.webp" alt="LetYouKnow – Bid On New Cars Mobile App">
                 </div>
                 <div class="phone-floating-tag">LetYouKnow</div>
               </div>
@@ -4263,7 +4259,6 @@
                 <div class="carousel-dot" onclick="goToCarouselIndex(4)"></div>
                 <div class="carousel-dot" onclick="goToCarouselIndex(5)"></div>
                 <div class="carousel-dot" onclick="goToCarouselIndex(6)"></div>
-                <div class="carousel-dot" onclick="goToCarouselIndex(7)"></div>
               </div>
               <button class="nav-arrow-btn" onclick="nextCarouselProject()" title="Next Phone">›</button>
             </div>
@@ -4541,30 +4536,6 @@
                 <a href="https://apps.apple.com/us/app/uyr-doctors/id6753981893" target="_blank" rel="noopener" class="btn-store-badge apple">
                   App Store ↗
                 </a>
-              </div>
-            </div>
-
-            <!-- Right: Live Smartphone Mockup + Filmstrip -->
-            <div class="showcase-device-stage">
-              <div class="device-ambient-glow" style="background: radial-gradient(circle, rgba(231, 70, 72, 0.22) 0%, transparent 70%);"></div>
-              <div class="live-device-mockup" onclick="openLightboxImage('uyr')">
-                <div class="live-inner-bezel"></div>
-                <div class="live-island"><div class="live-camera-lens"></div></div>
-                <div class="live-glass-glare"></div>
-                <div class="live-screen-viewport">
-                  <img id="uyr-showcase-img" src="assets/uyr-1.webp" alt="UYR Doctors Live Experience">
-                </div>
-              </div>
-              <div class="filmstrip-row-wrapper">
-                <button class="filmstrip-arrow-btn" onclick="prevProjectImg('uyr')" title="Previous Screen" aria-label="Previous Screen">‹</button>
-                <div class="filmstrip-strip">
-                  <button class="filmstrip-item-btn active" onclick="setProjectImg('uyr', 1)" aria-label="View Screen 1"><img src="assets/uyr-1.webp" alt="UYR Screen 1"></button>
-                  <button class="filmstrip-item-btn" onclick="setProjectImg('uyr', 2)" aria-label="View Screen 2"><img src="assets/uyr-2.webp" alt="UYR Screen 2"></button>
-                  <button class="filmstrip-item-btn" onclick="setProjectImg('uyr', 3)" aria-label="View Screen 3"><img src="assets/uyr-3.webp" alt="UYR Screen 3"></button>
-                  <button class="filmstrip-item-btn" onclick="setProjectImg('uyr', 4)" aria-label="View Screen 4"><img src="assets/uyr-4.webp" alt="UYR Screen 4"></button>
-                  <button class="filmstrip-item-btn" onclick="setProjectImg('uyr', 5)" aria-label="View Screen 5"><img src="assets/uyr-5.webp" alt="UYR Screen 5"></button>
-                </div>
-                <button class="filmstrip-arrow-btn" onclick="nextProjectImg('uyr')" title="Next Screen" aria-label="Next Screen">›</button>
               </div>
             </div>
           </article>
@@ -5585,14 +5556,6 @@
         caseAnchor: '#case-barbri'
       },
       {
-        id: 'uyr',
-        title: 'UYR Doctors',
-        category: 'Healthcare & Medical Technology',
-        desc: "UYR Doctors is a healthcare application designed to connect families with trusted local medical professionals. It helps users discover verified doctors, arrange home healthcare visits, book appointments and access emergency transportation support while staying informed through real-time updates.",
-        badges: ['Android & iOS', 'Verified Doctors', 'Home Visits', 'Emergency Transport', 'Health Updates'],
-        caseAnchor: '#case-uyr'
-      },
-      {
         id: 'crunch',
         title: 'CRUNCH – Money Manager',
         category: 'FinTech / Personal Finance',
@@ -5772,7 +5735,6 @@
       konga: 1,
       ground: 1,
       barbri: 1,
-      uyr: 1,
       crunch: 1,
       gill: 1,
       letyouknow: 1
@@ -5783,7 +5745,6 @@
       konga: 5,
       ground: 5,
       barbri: 5,
-      uyr: 5,
       crunch: 5,
       gill: 4,
       letyouknow: 5
@@ -5831,7 +5792,7 @@
     }
 
     // Touch Swipe on Showcase Live Smartphone Mockups
-    ['daisy', 'konga', 'ground', 'barbri', 'uyr', 'crunch', 'gill', 'letyouknow'].forEach(app => {
+    ['daisy', 'konga', 'ground', 'barbri', 'crunch', 'gill', 'letyouknow'].forEach(app => {
       const section = document.getElementById('case-' + app);
       if (!section) return;
       const mockup = section.querySelector('.live-device-mockup, .showcase-device-frame');
@@ -5989,7 +5950,7 @@
       update3DCarousel();
 
       // Initialize Showcase project main screens & active thumbnails
-      ['daisy', 'konga', 'ground', 'barbri', 'uyr', 'crunch', 'gill', 'letyouknow'].forEach(app => {
+      ['daisy', 'konga', 'ground', 'barbri', 'crunch', 'gill', 'letyouknow'].forEach(app => {
         setProjectImg(app, 1);
       });
     });
