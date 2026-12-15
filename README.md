@@ -2,14 +2,15 @@
 
 **Live Website:** [https://albiorixmobileportfolio.web.app](https://albiorixmobileportfolio.web.app)
 
-Official 3D interactive mobile product showcase for **Albiorix Technology Pvt Ltd**, built with a Red, Black, and White theme, interactive device previews, and an integrated project enquiry pipeline.
+Official 3D interactive mobile product showcase and engineering engagement portfolio for **Albiorix Technology Pvt Ltd**, supporting both Dark Mode (Black & Red) and Light Mode (White & Red) themes with an integrated project enquiry pipeline.
 
 ## Live Demo & Highlights
 
 - **Visit Live Site:** [https://albiorixmobileportfolio.web.app](https://albiorixmobileportfolio.web.app)
-- **Interactive 3D Hero Carousel:** 3-smartphone 3D stage featuring 5 mobile case studies with drag, click, arrow, and pagination controls.
-- **5 Portfolio Case Studies:** *Daisy / Snappoo*, *Konga*, *BARBRI Study Plan*, *Crunch Fitness*, and *AI Gill*, with expandable case brief details, multi-screen switchers, and fullscreen lightbox previews.
-- **Mobile Engineering & Kotlin Multiplatform:** Interactive capabilities across Flutter, React Native, Kotlin Multiplatform (KMM), Native Android, and Native iOS, structured 8-domain tech stack, 6 service offerings, industry showcase, 6-stage Mobile Product Lifecycle (*Discover → Strategize → Design → Develop → Validate → Launch & Evolve*), and 11-item FAQ accordion.
+- **Dark & Light Themes:** Seamless Black & Red Dark Mode and White & Red Light Mode with header Sun/Moon toggle, system preference detection, and `localStorage` persistence.
+- **3 Engagement Offerings:** Clear positioning and enquiry pre-fill flows across *End-to-End Product Development*, *Dedicated Development Teams*, and *Mobile Team Extension*.
+- **Interactive 3D Hero Carousel & 5 Case Studies:** 3-smartphone 3D stage and filterable portfolio showcasing *Daisy / Snappoo*, *Konga*, *BARBRI Study Plan*, *Crunch Fitness*, and *AI Gill* with expandable case brief details and fullscreen lightbox previews.
+- **Mobile Engineering & Kotlin Multiplatform:** Interactive modules across Flutter, React Native, Kotlin Multiplatform (KMM), Native Android, and Native iOS, 8-domain tech ecosystem, 6 capabilities, 6-stage Mobile Product Lifecycle (*Discover → Strategize → Design → Develop → Validate → Launch & Evolve*), 6 partner pillars, company overview, and 10-item FAQ accordion.
 - **Project Enquiry System:** Real-time inline validation saving enquiries to Firebase Cloud Firestore (`project_enquiries` on the Spark plan) with automated admin and client emails via EmailJS.
 
 ## Project Structure
