@@ -55,10 +55,16 @@
   <!-- Premium Modern Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-  
-  <!-- Guaranteed Image Data Cache (Embedded Base64 fallback for 100% offline & file:/// reliability) -->
-  <script src="assets/imageData.js"></script>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet"></noscript>
+  <link rel="preload" as="image" href="assets/daisy-1.webp" fetchpriority="high">
+
+  <!-- Image Data Cache: synchronous ONLY for offline file:/// usage; loaded on-demand if needed on HTTP/HTTPS -->
+  <script>
+    if (window.location && window.location.protocol === 'file:') {
+      document.write('<scr' + 'ipt src="assets/imageData.js"><\/scr' + 'ipt>');
+    }
+  </script>
   <script>
     (function () {
       try {
@@ -185,17 +191,16 @@
       z-index: 0;
     }
 
-    /* Subtle Red & Graphite Ambient Lights */
+    /* Subtle Red & Graphite Ambient Lights (pure feathered gradient — zero full-screen blur filter overhead) */
     .ambient-light {
       position: fixed;
       border-radius: 50%;
-      filter: blur(160px);
       pointer-events: none;
       z-index: 0;
     }
-    .light-top-center { top: -10%; left: 35%; width: 680px; height: 680px; background: radial-gradient(circle, rgba(231, 70, 72, 0.12), transparent 70%); }
-    .light-mid-left { top: 40%; left: -10%; width: 600px; height: 600px; background: radial-gradient(circle, rgba(118, 31, 39, 0.15), transparent 70%); }
-    .light-bottom-right { bottom: 5%; right: -5%; width: 650px; height: 650px; background: radial-gradient(circle, rgba(231, 70, 72, 0.08), transparent 70%); }
+    .light-top-center { top: -18%; left: 30%; width: 900px; height: 900px; background: radial-gradient(circle, rgba(231, 70, 72, 0.11) 0%, rgba(231, 70, 72, 0.04) 38%, transparent 70%); }
+    .light-mid-left { top: 32%; left: -16%; width: 820px; height: 820px; background: radial-gradient(circle, rgba(118, 31, 39, 0.14) 0%, rgba(118, 31, 39, 0.05) 38%, transparent 70%); }
+    .light-bottom-right { bottom: -4%; right: -12%; width: 860px; height: 860px; background: radial-gradient(circle, rgba(231, 70, 72, 0.08) 0%, rgba(231, 70, 72, 0.03) 38%, transparent 70%); }
 
     /* Custom Scrollbar */
     ::-webkit-scrollbar { width: 8px; }
@@ -215,10 +220,9 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(11, 11, 13, 0.92); border-bottom: 1px solid var(--border-muted);
-      backdrop-filter: blur(24px);
-      -webkit-backdrop-filter: blur(24px);
-      border-bottom: 1px solid var(--border-muted);
+      background: rgba(11, 11, 13, 0.94); border-bottom: 1px solid var(--border-muted);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
     }
     nav {
       height: 78px;
@@ -410,7 +414,7 @@
     .carousel-stage-container {
       position: relative;
       width: 100%;
-      height: 470px;
+      height: 556px;
       perspective: 1400px;
       user-select: none;
       -webkit-user-select: none;
@@ -419,7 +423,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 18px;
+      margin-bottom: 24px;
     }
 
     .carousel-3d-track {
@@ -442,7 +446,11 @@
       transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1), 
                   opacity 0.6s ease, 
                   filter 0.6s ease;
-      will-change: transform, opacity, filter;
+    }
+    .carousel-phone-item.pos-center,
+    .carousel-phone-item.pos-left,
+    .carousel-phone-item.pos-right {
+      will-change: transform, opacity;
     }
 
     /* Realistic Phone Chassis */
@@ -527,9 +535,8 @@
       bottom: 22px;
       left: 50%;
       transform: translateX(-50%);
-      background: rgba(5, 8, 17, 0.9);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      backdrop-filter: blur(12px);
+      background: rgba(8, 10, 18, 0.94);
+      border: 1px solid rgba(255, 255, 255, 0.14);
       padding: 6px 14px;
       border-radius: 100px;
       font-size: 11px;
@@ -592,100 +599,47 @@
       pointer-events: none;
     }
 
-    /* Synchronized Active Project Details HUD Bar */
+    /* Minimal 3D Carousel Navigation Pill ([<-] o o o o o [->]) */
     .carousel-hud-panel {
-      background: rgba(23, 24, 28, 0.9);
+      width: fit-content;
+      max-width: 100%;
+      margin: 0 auto;
+      background: rgba(20, 21, 25, 0.9);
       border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: var(--radius-xl);
-      padding: 24px 32px;
+      border-radius: 100px;
+      padding: 8px 12px;
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.85), 0 0 35px rgba(231, 70, 72, 0.08);
-      position: relative;
-      overflow: hidden;
-      backdrop-filter: blur(20px);
-    }
-    .carousel-hud-panel::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 0; width: 4px; height: 100%;
-      background: linear-gradient(to bottom, #E74648, #761F27);
-    }
-
-    .hud-meta-info {
-      flex: 1;
-      max-width: 720px;
-    }
-    .hud-category-tag {
-      font-size: 11.5px;
-      font-weight: 800;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: var(--brand-red);
-      margin-bottom: 6px;
-      display: block;
-    }
-    .hud-project-title {
-      font-size: 28px;
-      font-weight: 900;
-      color: #fff;
-      margin-bottom: 10px;
-    }
-    .hud-project-desc {
-      font-size: 14.5px;
-      line-height: 1.6;
-      color: var(--text-muted);
-      margin-bottom: 16px;
-    }
-    .hud-tech-badges {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-    .hud-tech-pill {
-      font-size: 11.5px;
-      font-weight: 700;
-      font-family: var(--font-mono);
-      padding: 5px 12px;
-      border-radius: 6px;
-      background: #222630;
-      color: var(--silver-bright);
-      border: 1px solid var(--border-muted);
-    }
-
-    /* Carousel Nav Arrows & Pagination Controls */
-    .carousel-controls-group {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
+      justify-content: center;
       gap: 16px;
-      flex-shrink: 0;
+      position: relative;
+      backdrop-filter: blur(14px);
     }
-    .carousel-arrows-row {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
+
     .nav-arrow-btn {
-      width: 48px;
-      height: 48px;
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
-      background: #222630;
-      border: 1px solid var(--border-muted);
-      color: #fff;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #F4F4F5;
       display: grid;
       place-items: center;
       cursor: pointer;
-      font-size: 18px;
-      transition: all 0.25s ease;
+      font-size: 16px;
+      line-height: 1;
+      flex-shrink: 0;
+      transition: background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease, transform 0.22s ease;
     }
     .nav-arrow-btn:hover {
       background: var(--brand-red);
-      color: #040711;
-      box-shadow: 0 0 20px rgba(231, 70, 72, 0.45);
-      transform: scale(1.08);
+      border-color: var(--brand-red);
+      color: #FFFFFF;
+      transform: scale(1.06);
+    }
+    .nav-arrow-btn:focus-visible {
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(231, 70, 72, 0.4);
     }
 
     .carousel-pagination-row {
@@ -694,18 +648,19 @@
       gap: 8px;
     }
     .carousel-dot {
-      width: 10px;
-      height: 10px;
+      width: 8px;
+      height: 8px;
+      padding: 0;
+      border: none;
       border-radius: 50%;
-      background: rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.24);
       cursor: pointer;
-      transition: all 0.3s ease;
+      transition: width 0.25s ease, background-color 0.25s ease;
     }
     .carousel-dot.active {
-      width: 28px;
+      width: 22px;
       border-radius: 100px;
       background: var(--brand-red);
-      box-shadow: 0 0 12px var(--brand-red);
     }
 
     .hud-cta-link {
@@ -734,6 +689,34 @@
     .section-wrap {
       padding: 72px 0;
       position: relative;
+      content-visibility: auto;
+      contain-intrinsic-size: auto 850px;
+    }
+    #projects { contain-intrinsic-size: auto 3900px; }
+    #expertise { contain-intrinsic-size: auto 1500px; }
+    #process { contain-intrinsic-size: auto 980px; }
+    .showcase-grid-bespoke {
+      content-visibility: auto;
+      contain-intrinsic-size: auto 740px;
+    }
+    .glance-section {
+      content-visibility: auto;
+      contain-intrinsic-size: auto 720px;
+    }
+    .closing-section {
+      content-visibility: auto;
+      contain-intrinsic-size: auto 1080px;
+    }
+    footer {
+      content-visibility: auto;
+      contain-intrinsic-size: auto 140px;
+    }
+    @media (max-width: 767px) {
+      #projects { contain-intrinsic-size: auto 5600px; }
+      #expertise { contain-intrinsic-size: auto 2800px; }
+      #process { contain-intrinsic-size: auto 1900px; }
+      .showcase-grid-bespoke { contain-intrinsic-size: auto 1120px; }
+      .closing-section { contain-intrinsic-size: auto 1550px; }
     }
     .section-header-block {
       margin-bottom: 38px;
@@ -1230,10 +1213,9 @@
       gap: 14px;
       padding: 10px 14px;
       margin-bottom: 22px;
-      background: rgba(23, 24, 28, 0.85);
+      background: rgba(23, 24, 28, 0.96);
       border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: 16px;
-      backdrop-filter: blur(12px);
     }
     .eco-filter-pills {
       display: flex;
@@ -1667,10 +1649,12 @@
       top: 0;
       left: 0;
       bottom: 0;
-      width: var(--journey-progress);
+      width: 100%;
       background: linear-gradient(90deg, #761F27 0%, #E74648 100%);
       box-shadow: 0 0 18px rgba(231, 70, 72, 0.7);
-      transition: width 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+      transform-origin: left center;
+      transform: scaleX(var(--journey-progress-scale, 0));
+      transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
       border-radius: 2px;
     }
 
@@ -2017,7 +2001,7 @@
 
     /* Surface Panels (Consistent Height + Deliverable Preview Box) */
     .journey-panel {
-      background: linear-gradient(165deg, rgba(32, 33, 39, 0.65) 0%, rgba(14, 15, 19, 0.94) 100%);
+      background: linear-gradient(165deg, rgba(28, 29, 35, 0.94) 0%, rgba(14, 15, 19, 0.98) 100%);
       border: 1px solid rgba(255, 255, 255, 0.09);
       border-top: 2px solid rgba(231, 70, 72, 0.35);
       border-radius: 16px;
@@ -2027,8 +2011,6 @@
       flex-direction: column;
       justify-content: space-between;
       gap: 10px;
-      backdrop-filter: blur(14px);
-      will-change: transform, opacity;
       transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
                   opacity 0.28s ease,
                   border-color 0.28s ease,
@@ -2737,7 +2719,6 @@
       transform: rotateY(-10deg) rotateX(6deg);
       transition: transform 0.2s cubic-bezier(0.1, 0.9, 0.2, 1);
       cursor: grab;
-      will-change: transform;
     }
     .phone-hand-rig:active { cursor: grabbing; }
 
@@ -2948,11 +2929,10 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      background: rgba(10, 15, 30, 0.8);
+      background: rgba(10, 15, 30, 0.94);
       border: 1px solid var(--border-subtle);
       padding: 8px 12px;
       border-radius: 20px;
-      backdrop-filter: blur(16px);
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
     }
     .dock-thumb-btn {
@@ -2995,7 +2975,6 @@
       padding: 48px 44px;
       position: relative;
       box-shadow: 0 30px 80px rgba(0, 0, 0, 0.7);
-      backdrop-filter: blur(20px);
       transition: border-color 0.5s ease;
     }
     .project-narrative-card::before {
@@ -3422,11 +3401,10 @@
 
     /* Premium Project Information Card */
     .case-card-panel {
-      background: var(--bg-card-glass);
+      background: rgba(21, 22, 26, 0.96);
       border: 1px solid var(--border-muted);
       border-radius: 26px;
       padding: 32px 34px;
-      backdrop-filter: blur(20px);
       box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.06);
       position: relative;
       overflow: hidden;
@@ -3524,7 +3502,6 @@
       line-height: 1;
       cursor: pointer;
       transition: all 0.25s ease;
-      backdrop-filter: blur(10px);
       user-select: none;
     }
     .filmstrip-arrow-btn:hover {
@@ -4274,8 +4251,10 @@
       }
       .journey-spine-fill {
         width: 100%;
-        height: var(--journey-progress);
-        transition: height 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        height: 100%;
+        transform-origin: top center;
+        transform: scaleY(var(--journey-progress-scale, 0));
+        transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
       }
       .journey-stages-grid {
         grid-template-columns: 1fr;
@@ -4356,8 +4335,8 @@
         transform: translateX(185px) translateZ(-120px) rotateY(-20deg) scale(0.78);
       }
       .carousel-hud-panel {
-        padding: 26px 28px;
-        gap: 22px;
+        padding: 8px 12px;
+        gap: 14px;
       }
     }
 
@@ -4391,8 +4370,8 @@
         font-size: clamp(28px, 7.2vw, 40px);
       }
       .carousel-stage-container {
-        height: 368px;
-        margin-bottom: 16px;
+        height: 396px;
+        margin-bottom: 20px;
       }
       .carousel-phone-item {
         width: 174px;
@@ -4413,20 +4392,7 @@
         transform: translateX(124px) translateZ(-130px) rotateY(-22deg) scale(0.7);
       }
       .carousel-hud-panel {
-        flex-direction: column;
-        align-items: stretch;
-        padding: 22px 18px;
-        gap: 18px;
-      }
-      .hud-project-title {
-        font-size: clamp(21px, 5.4vw, 26px);
-      }
-      .carousel-controls-group {
-        width: 100%;
-        flex-direction: row;
-        flex-wrap: wrap;
-        justify-content: space-between;
-        align-items: center;
+        padding: 7px 10px;
         gap: 12px;
       }
       .section-wrap {
@@ -4575,7 +4541,7 @@
         padding: 6px 12px;
       }
       .carousel-stage-container {
-        height: 356px;
+        height: 364px;
       }
       .carousel-phone-item {
         width: 158px;
@@ -4680,7 +4646,7 @@
         font-size: 26px;
       }
       .carousel-stage-container {
-        height: 325px;
+        height: 332px;
       }
       .carousel-phone-item {
         width: 142px;
@@ -4701,8 +4667,9 @@
         transform: translateX(76px) translateZ(-130px) rotateY(-18deg) scale(0.62);
       }
       .nav-arrow-btn {
-        width: 40px;
-        height: 40px;
+        width: 34px;
+        height: 34px;
+        font-size: 15px;
       }
       .glance-strip-shell {
         padding: 20px 14px;
@@ -5063,25 +5030,13 @@
     }
     html[data-theme="light"] .carousel-hud-panel {
       background: #FFFFFF;
-      border-color: rgba(23, 23, 23, 0.09);
-      box-shadow: 0 18px 46px rgba(15, 15, 18, 0.07);
-    }
-    html[data-theme="light"] .hud-project-title {
-      color: #171717;
-    }
-    html[data-theme="light"] .hud-project-desc {
-      color: #52525B;
-    }
-    html[data-theme="light"] .hud-tech-pill {
-      background: #FAFAFA;
       border-color: rgba(23, 23, 23, 0.1);
-      color: #171717;
+      box-shadow: 0 6px 20px rgba(15, 15, 18, 0.05);
     }
     html[data-theme="light"] .nav-arrow-btn {
-      background: #FFFFFF;
+      background: #FAFAFA;
       border-color: rgba(23, 23, 23, 0.14);
       color: #171717;
-      box-shadow: 0 4px 12px rgba(15, 15, 18, 0.06);
     }
     html[data-theme="light"] .nav-arrow-btn:hover {
       background: #E63946;
@@ -5089,11 +5044,11 @@
       color: #FFFFFF;
     }
     html[data-theme="light"] .carousel-dot {
-      background: rgba(23, 23, 23, 0.18);
+      background: rgba(23, 23, 23, 0.2);
     }
     html[data-theme="light"] .carousel-dot.active {
       background: #E63946;
-      box-shadow: 0 0 10px rgba(230, 57, 70, 0.45);
+      box-shadow: none;
     }
     html[data-theme="light"] .hud-cta-link {
       background: linear-gradient(135deg, #E63946 0%, #C81D2B 100%);
@@ -5870,9 +5825,6 @@
       .engagement-grid {
         grid-template-columns: 1fr;
       }
-      .carousel-stage-container {
-        height: 410px;
-      }
     }
     @media (max-width: 767px) {
       .tech-strip-shell {
@@ -5890,7 +5842,64 @@
       }
     }
 
+    /* Projects Broad Experience Callout ("A Glimpse of Our Work") */
+    .projects-glimpse-callout {
+      margin-top: 48px;
+      padding: 32px 34px;
+      border-radius: 24px;
+      background: radial-gradient(ellipse at 90% 15%, rgba(231, 70, 72, 0.14), transparent 58%),
+                  linear-gradient(155deg, #16171C 0%, #0D0E12 100%);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-left: 3px solid #E74648;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.55);
+    }
+    .projects-glimpse-copy {
+      max-width: 760px;
+    }
+    .projects-glimpse-copy h3 {
+      font-size: clamp(22px, 2.4vw, 30px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      color: #F4F4F5;
+      margin-bottom: 10px;
+    }
+    .projects-glimpse-copy p {
+      font-size: 15px;
+      line-height: 1.65;
+      color: #A5A5AA;
+    }
+    .projects-glimpse-cta {
+      flex-shrink: 0;
+    }
+    @media (max-width: 1023px) {
+      .projects-glimpse-callout {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 26px 24px;
+        gap: 20px;
+        margin-top: 38px;
+      }
+    }
+    @media (max-width: 767px) {
+      .projects-glimpse-callout {
+        padding: 22px 18px;
+        border-radius: 20px;
+        margin-top: 30px;
+      }
+      .projects-glimpse-cta,
+      .projects-glimpse-cta .btn-submit-enquiry {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+
     /* Smooth Transition Additions for New Components */
+    html.theme-ready .projects-glimpse-callout,
     html.theme-ready .hero-engagement-pill,
     html.theme-ready .tech-strip-shell,
     html.theme-ready .project-filter-bar,
@@ -5904,6 +5913,18 @@
     }
 
     /* Light Mode Overrides for New Sections (White & Red Only) */
+    html[data-theme="light"] .projects-glimpse-callout {
+      background: radial-gradient(ellipse at 90% 15%, rgba(230, 57, 70, 0.06), transparent 58%), #FFFFFF;
+      border-color: rgba(23, 23, 23, 0.09);
+      border-left: 3px solid #E63946;
+      box-shadow: 0 12px 32px rgba(15, 15, 18, 0.05);
+    }
+    html[data-theme="light"] .projects-glimpse-copy h3 {
+      color: #171717;
+    }
+    html[data-theme="light"] .projects-glimpse-copy p {
+      color: #52525B;
+    }
     html[data-theme="light"] .hero-engagement-pill,
     html[data-theme="light"] .tech-strip-shell,
     html[data-theme="light"] .engagement-card,
@@ -5993,11 +6014,7 @@
       <nav>
         <a href="./" class="brand-wrap" onclick="navigateToCleanHome(event)">
           <div class="brand-logo-pill">
-            <img src="assets/albiorix_logo.png" alt="Albiorix Technology Logo" class="brand-logo-img">
-          </div>
-          <div class="studio-badge">
-            <span class="status-dot"></span>
-            <span>Mobile Engineering Studio</span>
+            <img src="assets/albiorix_logo.png" width="166" height="82" decoding="async" alt="Albiorix Technology Logo" class="brand-logo-img">
           </div>
         </a>
 
@@ -6067,9 +6084,6 @@
               <a href="#projects" class="hero-secondary-cta">Explore Our Work ↓</a>
             </div>
           </div>
-          <div class="hero-carousel-hint">
-            <span>● Drag or Click to Navigate 3D Carousel</span>
-          </div>
         </div>
 
         <!-- 3D Triple-Smartphone Carousel Stage -->
@@ -6084,7 +6098,7 @@
                   <div class="island-camera-lens"></div>
                 </div>
                 <div class="phone-display">
-                  <img id="carousel-img-0" src="assets/daisy-1.webp" alt="Daisy / Snappoo Mobile App UI Preview">
+                  <img id="carousel-img-0" src="assets/daisy-1.webp" width="886" height="1920" loading="eager" fetchpriority="high" decoding="sync" alt="Daisy / Snappoo Mobile App UI Preview">
                 </div>
                 <div class="phone-floating-tag">Daisy / Snappoo</div>
               </div>
@@ -6098,7 +6112,7 @@
                   <div class="island-camera-lens"></div>
                 </div>
                 <div class="phone-display">
-                  <img id="carousel-img-1" src="assets/konga-1.webp" alt="Konga E-Commerce Mobile App UI Preview">
+                  <img id="carousel-img-1" src="assets/konga-1.webp" width="1080" height="1920" loading="eager" decoding="async" alt="Konga E-Commerce Mobile App UI Preview">
                 </div>
                 <div class="phone-floating-tag">Konga</div>
               </div>
@@ -6112,7 +6126,7 @@
                   <div class="island-camera-lens"></div>
                 </div>
                 <div class="phone-display">
-                  <img id="carousel-img-2" src="assets/barbri-1.webp" alt="BARBRI Study Plan Legal Education Mobile App">
+                  <img id="carousel-img-2" src="assets/barbri-1.webp" width="944" height="2048" loading="lazy" decoding="async" fetchpriority="low" alt="BARBRI Study Plan Legal Education Mobile App">
                 </div>
                 <div class="phone-floating-tag">BARBRI Study Plan</div>
               </div>
@@ -6126,7 +6140,7 @@
                   <div class="island-camera-lens"></div>
                 </div>
                 <div class="phone-display">
-                  <img id="carousel-img-3" src="assets/crunch-1.webp" alt="CRUNCH Personal Finance Mobile App">
+                  <img id="carousel-img-3" src="assets/crunch-1.webp" width="333" height="592" loading="lazy" decoding="async" fetchpriority="low" alt="CRUNCH Personal Finance Mobile App">
                 </div>
                 <div class="phone-floating-tag">CRUNCH – Money Manager</div>
               </div>
@@ -6140,7 +6154,7 @@
                   <div class="island-camera-lens"></div>
                 </div>
                 <div class="phone-display">
-                  <img id="carousel-img-4" src="assets/gill-1.webp" alt="AI Gill Anxiety Support Mobile App">
+                  <img id="carousel-img-4" src="assets/gill-1.webp" width="273" height="592" loading="eager" decoding="async" alt="AI Gill Anxiety Support Mobile App">
                 </div>
                 <div class="phone-floating-tag">AI Gill</div>
               </div>
@@ -6149,40 +6163,17 @@
           </div>
         </div>
 
-        <!-- Synchronized Active Project Details HUD Panel -->
-        <div class="carousel-hud-panel" id="carouselHud">
-          <div class="hud-meta-info">
-            <span class="hud-category-tag" id="hudCategory">Pet Care • Routine & Activity Tracking</span>
-            <h2 class="hud-project-title" id="hudTitle">Daisy / Snappoo</h2>
-            <p class="hud-project-desc" id="hudDesc">
-              A specialized canine routine and health tracking app with scheduled push notifications, behavioral timeline logging, and veterinary wellness patterns.
-            </p>
-            <div class="hud-tech-badges" id="hudBadges">
-              <span class="hud-tech-pill">Android & iOS</span>
-              <span class="hud-tech-pill">Routine Logging</span>
-              <span class="hud-tech-pill">Push Telemetry</span>
-              <span class="hud-tech-pill">Biometric Cloud Sync</span>
-            </div>
+        <!-- Minimal 3D Carousel Navigation Pill -->
+        <div class="carousel-hud-panel" id="carouselHud" aria-label="3D Project Carousel Controls">
+          <button type="button" class="nav-arrow-btn" onclick="prevCarouselProject()" title="Previous Project" aria-label="Previous Project">←</button>
+          <div class="carousel-pagination-row" role="tablist" aria-label="Carousel Projects">
+            <button type="button" class="carousel-dot active" onclick="goToCarouselIndex(0)" aria-label="Daisy / Snappoo"></button>
+            <button type="button" class="carousel-dot" onclick="goToCarouselIndex(1)" aria-label="Konga"></button>
+            <button type="button" class="carousel-dot" onclick="goToCarouselIndex(2)" aria-label="BARBRI Study Plan"></button>
+            <button type="button" class="carousel-dot" onclick="goToCarouselIndex(3)" aria-label="CRUNCH – Money Manager"></button>
+            <button type="button" class="carousel-dot" onclick="goToCarouselIndex(4)" aria-label="AI Gill"></button>
           </div>
-
-          <div class="carousel-controls-group">
-            <div class="carousel-arrows-row">
-              <button class="nav-arrow-btn" onclick="prevCarouselProject()" title="Previous Phone">‹</button>
-              <div class="carousel-pagination-row">
-                <div class="carousel-dot active" onclick="goToCarouselIndex(0)"></div>
-                <div class="carousel-dot" onclick="goToCarouselIndex(1)"></div>
-                <div class="carousel-dot" onclick="goToCarouselIndex(2)"></div>
-                <div class="carousel-dot" onclick="goToCarouselIndex(3)"></div>
-                <div class="carousel-dot" onclick="goToCarouselIndex(4)"></div>
-              </div>
-              <button class="nav-arrow-btn" onclick="nextCarouselProject()" title="Next Phone">›</button>
-            </div>
-            
-            <a href="#projects" class="hud-cta-link" id="hudExploreBtn">
-              <span>View Case Study</span>
-              <span>↓</span>
-            </a>
-          </div>
+          <button type="button" class="nav-arrow-btn" onclick="nextCarouselProject()" title="Next Project" aria-label="Next Project">→</button>
         </div>
 
         <!-- Compact 3-Engagement-Model Strip -->
@@ -6269,17 +6260,17 @@
                 <div class="live-island"><div class="live-camera-lens"></div></div>
                 <div class="live-glass-glare"></div>
                 <div class="live-screen-viewport">
-                  <img loading="lazy" decoding="async" id="daisy-showcase-img" src="assets/daisy-1.webp" alt="Daisy Pet Care App Live Experience">
+                  <img loading="lazy" decoding="async" width="886" height="1920" id="daisy-showcase-img" src="assets/daisy-1.webp" alt="Daisy Pet Care App Live Experience">
                 </div>
               </div>
               <div class="filmstrip-row-wrapper">
                 <button class="filmstrip-arrow-btn" onclick="prevProjectImg('daisy')" title="Previous Screen" aria-label="Previous Screen">‹</button>
                 <div class="filmstrip-strip">
-                  <button class="filmstrip-item-btn active" onclick="setProjectImg('daisy', 1)" aria-label="View Screen 1"><img loading="lazy" decoding="async" src="assets/daisy-1.webp" alt="Daisy Screen 1"></button>
-                  <button class="filmstrip-item-btn" onclick="setProjectImg('daisy', 2)" aria-label="View Screen 2"><img loading="lazy" decoding="async" src="assets/daisy-2.webp" alt="Daisy Screen 2"></button>
-                  <button class="filmstrip-item-btn" onclick="setProjectImg('daisy', 3)" aria-label="View Screen 3"><img loading="lazy" decoding="async" src="assets/daisy-3.webp" alt="Daisy Screen 3"></button>
-                  <button class="filmstrip-item-btn" onclick="setProjectImg('daisy', 4)" aria-label="View Screen 4"><img loading="lazy" decoding="async" src="assets/daisy-4.webp" alt="Daisy Screen 4"></button>
-                  <button class="filmstrip-item-btn" onclick="setProjectImg('daisy', 5)" aria-label="View Screen 5"><img loading="lazy" decoding="async" src="assets/daisy-5.webp" alt="Daisy Screen 5"></button>
+                  <button class="filmstrip-item-btn active" onclick="setProjectImg('daisy', 1)" aria-label="View Screen 1"><img loading="lazy" decoding="async" width="886" height="1920" src="assets/daisy-1.webp" alt="Daisy Screen 1"></button>
+                  <button class="filmstrip-item-btn" onclick="setProjectImg('daisy', 2)" aria-label="View Screen 2"><img loading="lazy" decoding="async" width="886" height="1920" src="assets/daisy-2.webp" alt="Daisy Screen 2"></button>
+                  <button class="filmstrip-item-btn" onclick="setProjectImg('daisy', 3)" aria-label="View Screen 3"><img loading="lazy" decoding="async" width="886" height="1920" src="assets/daisy-3.webp" alt="Daisy Screen 3"></button>
+                  <button class="filmstrip-item-btn" onclick="setProjectImg('daisy', 4)" aria-label="View Screen 4"><img loading="lazy" decoding="async" width="886" height="1920" src="assets/daisy-4.webp" alt="Daisy Screen 4"></button>
+                  <button class="filmstrip-item-btn" onclick="setProjectImg('daisy', 5)" aria-label="View Screen 5"><img loading="lazy" decoding="async" width="886" height="1920" src="assets/daisy-5.webp" alt="Daisy Screen 5"></button>
                 </div>
                 <button class="filmstrip-arrow-btn" onclick="nextProjectImg('daisy')" title="Next Screen" aria-label="Next Screen">›</button>
               </div>
@@ -6395,17 +6386,17 @@
                 <div class="live-island"><div class="live-camera-lens"></div></div>
                 <div class="live-glass-glare"></div>
                 <div class="live-screen-viewport">
-                  <img loading="lazy" decoding="async" id="konga-showcase-img" src="assets/konga-1.webp" alt="Konga Marketplace Live Experience">
+                  <img loading="lazy" decoding="async" width="1080" height="1920" id="konga-showcase-img" src="assets/konga-1.webp" alt="Konga Marketplace Live Experience">
                 </div>
               </div>
               <div class="filmstrip-row-wrapper">
                 <button class="filmstrip-arrow-btn" onclick="prevProjectImg('konga')" title="Previous Screen" aria-label="Previous Screen">‹</button>
                 <div class="filmstrip-strip">
-                  <button class="filmstrip-item-btn active" onclick="setProjectImg('konga', 1)" aria-label="View Screen 1"><img loading="lazy" decoding="async" src="assets/konga-1.webp" alt="Konga Screen 1"></button>
-                  <button class="filmstrip-item-btn" onclick="setProjectImg('konga', 2)" aria-label="View Screen 2"><img loading="lazy" decoding="async" src="assets/konga-2.webp" alt="Konga Screen 2"></button>
-                  <button class="filmstrip-item-btn" onclick="setProjectImg('konga', 3)" aria-label="View Screen 3"><img loading="lazy" decoding="async" src="assets/konga-3.webp" alt="Konga Screen 3"></button>
-                  <button class="filmstrip-item-btn" onclick="setProjectImg('konga', 4)" aria-label="View Screen 4"><img loading="lazy" decoding="async" src="assets/konga-4.webp" alt="Konga Screen 4"></button>
-                  <button class="filmstrip-item-btn" onclick="setProjectImg('konga', 5)" aria-label="View Screen 5"><img loading="lazy" decoding="async" src="assets/konga-5.webp" alt="Konga Screen 5"></button>
+                  <button class="filmstrip-item-btn active" onclick="setProjectImg('konga', 1)" aria-label="View Screen 1"><img loading="lazy" decoding="async" width="1080" height="1920" src="assets/konga-1.webp" alt="Konga Screen 1"></button>
+                  <button class="filmstrip-item-btn" onclick="setProjectImg('konga', 2)" aria-label="View Screen 2"><img loading="lazy" decoding="async" width="1080" height="1920" src="assets/konga-2.webp" alt="Konga Screen 2"></button>
+                  <button class="filmstrip-item-btn" onclick="setProjectImg('konga', 3)" aria-label="View Screen 3"><img loading="lazy" decoding="async" width="1080" height="1920" src="assets/konga-3.webp" alt="Konga Screen 3"></button>
+                  <button class="filmstrip-item-btn" onclick="setProjectImg('konga', 4)" aria-label="View Screen 4"><img loading="lazy" decoding="async" width="1080" height="1920" src="assets/konga-4.webp" alt="Konga Screen 4"></button>
+                  <button class="filmstrip-item-btn" onclick="setProjectImg('konga', 5)" aria-label="View Screen 5"><img loading="lazy" decoding="async" width="1080" height="1920" src="assets/konga-5.webp" alt="Konga Screen 5"></button>
                 </div>
                 <button class="filmstrip-arrow-btn" onclick="nextProjectImg('konga')" title="Next Screen" aria-label="Next Screen">›</button>
               </div>
@@ -6471,17 +6462,17 @@
                 <div class="live-island"><div class="live-camera-lens"></div></div>
                 <div class="live-glass-glare"></div>
                 <div class="live-screen-viewport">
-                  <img loading="lazy" decoding="async" id="barbri-showcase-img" src="assets/barbri-1.webp" alt="BARBRI Study Plan Live Experience">
+                  <img loading="lazy" decoding="async" width="944" height="2048" id="barbri-showcase-img" src="assets/barbri-1.webp" alt="BARBRI Study Plan Live Experience">
                 </div>
               </div>
               <div class="filmstrip-row-wrapper">
                 <button class="filmstrip-arrow-btn" onclick="prevProjectImg('barbri')" title="Previous Screen" aria-label="Previous Screen">‹</button>
                 <div class="filmstrip-strip">
-                  <button class="filmstrip-item-btn active" onclick="setProjectImg('barbri', 1)" aria-label="View Screen 1"><img loading="lazy" decoding="async" src="assets/barbri-1.webp" alt="BARBRI Screen 1"></button>
-                  <button class="filmstrip-item-btn" onclick="setProjectImg('barbri', 2)" aria-label="View Screen 2"><img loading="lazy" decoding="async" src="assets/barbri-2.webp" alt="BARBRI Screen 2"></button>
-                  <button class="filmstrip-item-btn" onclick="setProjectImg('barbri', 3)" aria-label="View Screen 3"><img loading="lazy" decoding="async" src="assets/barbri-3.webp" alt="BARBRI Screen 3"></button>
-                  <button class="filmstrip-item-btn" onclick="setProjectImg('barbri', 4)" aria-label="View Screen 4"><img loading="lazy" decoding="async" src="assets/barbri-4.webp" alt="BARBRI Screen 4"></button>
-                  <button class="filmstrip-item-btn" onclick="setProjectImg('barbri', 5)" aria-label="View Screen 5"><img loading="lazy" decoding="async" src="assets/barbri-5.webp" alt="BARBRI Screen 5"></button>
+                  <button class="filmstrip-item-btn active" onclick="setProjectImg('barbri', 1)" aria-label="View Screen 1"><img loading="lazy" decoding="async" width="944" height="2048" src="assets/barbri-1.webp" alt="BARBRI Screen 1"></button>
+                  <button class="filmstrip-item-btn" onclick="setProjectImg('barbri', 2)" aria-label="View Screen 2"><img loading="lazy" decoding="async" width="944" height="2048" src="assets/barbri-2.webp" alt="BARBRI Screen 2"></button>
+                  <button class="filmstrip-item-btn" onclick="setProjectImg('barbri', 3)" aria-label="View Screen 3"><img loading="lazy" decoding="async" width="944" height="2048" src="assets/barbri-3.webp" alt="BARBRI Screen 3"></button>
+                  <button class="filmstrip-item-btn" onclick="setProjectImg('barbri', 4)" aria-label="View Screen 4"><img loading="lazy" decoding="async" width="944" height="2048" src="assets/barbri-4.webp" alt="BARBRI Screen 4"></button>
+                  <button class="filmstrip-item-btn" onclick="setProjectImg('barbri', 5)" aria-label="View Screen 5"><img loading="lazy" decoding="async" width="944" height="2048" src="assets/barbri-5.webp" alt="BARBRI Screen 5"></button>
                 </div>
                 <button class="filmstrip-arrow-btn" onclick="nextProjectImg('barbri')" title="Next Screen" aria-label="Next Screen">›</button>
               </div>
@@ -6498,17 +6489,17 @@
                 <div class="live-island"><div class="live-camera-lens"></div></div>
                 <div class="live-glass-glare"></div>
                 <div class="live-screen-viewport">
-                  <img loading="lazy" decoding="async" id="crunch-showcase-img" src="assets/crunch-1.webp" alt="CRUNCH – Money Manager Live Experience">
+                  <img loading="lazy" decoding="async" width="333" height="592" id="crunch-showcase-img" src="assets/crunch-1.webp" alt="CRUNCH – Money Manager Live Experience">
                 </div>
               </div>
               <div class="filmstrip-row-wrapper">
                 <button class="filmstrip-arrow-btn" onclick="prevProjectImg('crunch')" title="Previous Screen" aria-label="Previous Screen">‹</button>
                 <div class="filmstrip-strip">
-                  <button class="filmstrip-item-btn active" onclick="setProjectImg('crunch', 1)" aria-label="View Screen 1: Financial Dashboard"><img loading="lazy" decoding="async" src="assets/crunch-1.webp" alt="CRUNCH Dashboard Screen 1"></button>
-                  <button class="filmstrip-item-btn" onclick="setProjectImg('crunch', 2)" aria-label="View Screen 2: Expense Category Breakdown"><img loading="lazy" decoding="async" src="assets/crunch-2.webp" alt="CRUNCH Expense Breakdown Screen 2"></button>
-                  <button class="filmstrip-item-btn" onclick="setProjectImg('crunch', 3)" aria-label="View Screen 3: Bank & Card Linking"><img loading="lazy" decoding="async" src="assets/crunch-3.webp" alt="CRUNCH Bank Linking Screen 3"></button>
-                  <button class="filmstrip-item-btn" onclick="setProjectImg('crunch', 4)" aria-label="View Screen 4: Automatic Categorization"><img loading="lazy" decoding="async" src="assets/crunch-4.webp" alt="CRUNCH Auto Categorization Screen 4"></button>
-                  <button class="filmstrip-item-btn" onclick="setProjectImg('crunch', 5)" aria-label="View Screen 5: Financial Calendar Overview"><img loading="lazy" decoding="async" src="assets/crunch-5.webp" alt="CRUNCH Financial Calendar Screen 5"></button>
+                  <button class="filmstrip-item-btn active" onclick="setProjectImg('crunch', 1)" aria-label="View Screen 1: Financial Dashboard"><img loading="lazy" decoding="async" width="333" height="592" src="assets/crunch-1.webp" alt="CRUNCH Dashboard Screen 1"></button>
+                  <button class="filmstrip-item-btn" onclick="setProjectImg('crunch', 2)" aria-label="View Screen 2: Expense Category Breakdown"><img loading="lazy" decoding="async" width="333" height="592" src="assets/crunch-2.webp" alt="CRUNCH Expense Breakdown Screen 2"></button>
+                  <button class="filmstrip-item-btn" onclick="setProjectImg('crunch', 3)" aria-label="View Screen 3: Bank & Card Linking"><img loading="lazy" decoding="async" width="333" height="592" src="assets/crunch-3.webp" alt="CRUNCH Bank Linking Screen 3"></button>
+                  <button class="filmstrip-item-btn" onclick="setProjectImg('crunch', 4)" aria-label="View Screen 4: Automatic Categorization"><img loading="lazy" decoding="async" width="333" height="592" src="assets/crunch-4.webp" alt="CRUNCH Auto Categorization Screen 4"></button>
+                  <button class="filmstrip-item-btn" onclick="setProjectImg('crunch', 5)" aria-label="View Screen 5: Financial Calendar Overview"><img loading="lazy" decoding="async" width="333" height="592" src="assets/crunch-5.webp" alt="CRUNCH Financial Calendar Screen 5"></button>
                 </div>
                 <button class="filmstrip-arrow-btn" onclick="nextProjectImg('crunch')" title="Next Screen" aria-label="Next Screen">›</button>
               </div>
@@ -6633,16 +6624,16 @@
                 <div class="live-island"><div class="live-camera-lens"></div></div>
                 <div class="live-glass-glare"></div>
                 <div class="live-screen-viewport">
-                  <img loading="lazy" decoding="async" id="gill-showcase-img" src="assets/gill-1.webp" alt="AI Gill Live Experience">
+                  <img loading="lazy" decoding="async" width="273" height="592" id="gill-showcase-img" src="assets/gill-1.webp" alt="AI Gill Live Experience">
                 </div>
               </div>
               <div class="filmstrip-row-wrapper">
                 <button class="filmstrip-arrow-btn" onclick="prevProjectImg('gill')" title="Previous Screen" aria-label="Previous Screen">‹</button>
                 <div class="filmstrip-strip">
-                  <button class="filmstrip-item-btn active" onclick="setProjectImg('gill', 1)" aria-label="View Screen 1: AI Chat Experience"><img loading="lazy" decoding="async" src="assets/gill-1.webp" alt="AI Gill Chat Experience Screen 1"></button>
-                  <button class="filmstrip-item-btn" onclick="setProjectImg('gill', 2)" aria-label="View Screen 2: Talk it Through & Library"><img loading="lazy" decoding="async" src="assets/gill-2.webp" alt="AI Gill Content Library Screen 2"></button>
-                  <button class="filmstrip-item-btn" onclick="setProjectImg('gill', 3)" aria-label="View Screen 3: Expert-Led Learning"><img loading="lazy" decoding="async" src="assets/gill-3.webp" alt="AI Gill Learning Screens 3"></button>
-                  <button class="filmstrip-item-btn" onclick="setProjectImg('gill', 4)" aria-label="View Screen 4: Guided Practices & Resources"><img loading="lazy" decoding="async" src="assets/gill-4.webp" alt="AI Gill Guided Practices Screen 4"></button>
+                  <button class="filmstrip-item-btn active" onclick="setProjectImg('gill', 1)" aria-label="View Screen 1: AI Chat Experience"><img loading="lazy" decoding="async" width="273" height="592" src="assets/gill-1.webp" alt="AI Gill Chat Experience Screen 1"></button>
+                  <button class="filmstrip-item-btn" onclick="setProjectImg('gill', 2)" aria-label="View Screen 2: Talk it Through & Library"><img loading="lazy" decoding="async" width="273" height="592" src="assets/gill-2.webp" alt="AI Gill Content Library Screen 2"></button>
+                  <button class="filmstrip-item-btn" onclick="setProjectImg('gill', 3)" aria-label="View Screen 3: Expert-Led Learning"><img loading="lazy" decoding="async" width="273" height="592" src="assets/gill-3.webp" alt="AI Gill Learning Screens 3"></button>
+                  <button class="filmstrip-item-btn" onclick="setProjectImg('gill', 4)" aria-label="View Screen 4: Guided Practices & Resources"><img loading="lazy" decoding="async" width="273" height="592" src="assets/gill-4.webp" alt="AI Gill Guided Practices Screen 4"></button>
                 </div>
                 <button class="filmstrip-arrow-btn" onclick="nextProjectImg('gill')" title="Next Screen" aria-label="Next Screen">›</button>
               </div>
@@ -6650,6 +6641,23 @@
           </article>
 
         </div>
+
+        <!-- Integrated Broad Experience Callout ("A Glimpse of Our Work") -->
+        <aside class="projects-glimpse-callout" aria-label="A Glimpse of Our Work">
+          <div class="projects-glimpse-copy">
+            <span class="section-eyebrow" style="margin-bottom:8px;">A Glimpse of Our Work</span>
+            <h3>Five featured projects. A much broader engineering journey.</h3>
+            <p>
+              The projects showcased here represent just a selection of our mobile development work. Beyond these featured projects, our team has worked on numerous mobile applications across different industries, business domains and technology stacks.
+            </p>
+          </div>
+          <div class="projects-glimpse-cta">
+            <a href="#contact" class="btn-submit-enquiry" style="text-decoration:none;">
+              <span>Let's Build What's Next</span>
+              <span>→</span>
+            </a>
+          </div>
+        </aside>
 
       </div>
     </section>
@@ -8010,9 +8018,9 @@
     <div class="container footer-flex">
       <div class="footer-brand-wrap">
         <div class="footer-logo-pill">
-          <img src="assets/albiorix_logo.png" alt="Albiorix Technology Logo">
+          <img loading="lazy" decoding="async" width="166" height="82" src="assets/albiorix_logo.png" alt="Albiorix Technology Logo">
         </div>
-        <span>© 2026 Albiorix Technology Pvt Ltd · Mobile Engineering Studio</span>
+        <span>© 2026 Albiorix Technology Pvt Ltd</span>
       </div>
       <div class="footer-tech-list" aria-label="Supported Mobile Technologies">
         Flutter · React Native · Kotlin Multiplatform (KMM) · Native Android · Native iOS
@@ -8036,11 +8044,11 @@
     <img id="lightboxImg" class="lightbox-img" src="" alt="Full size preview">
   </div>
 
-  <!-- Firebase SDK & Configuration -->
-  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-  <script src="assets/firebase-config.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <!-- Firebase SDK & Configuration (deferred so HTML & LCP render immediately) -->
+  <script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+  <script defer src="assets/firebase-config.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 
   <!-- Interactive 3D Smartphone Carousel Engine -->
   <script>
@@ -8091,7 +8099,37 @@
     let activeCarouselIdx = 0;
     const totalProjects = CAROUSEL_PROJECTS.length;
 
-    // Guaranteed Image Resolver (Data URI + Relative Fallback)
+    let imageDataLoadingPromise = null;
+    function loadImageDataFallback() {
+      if (window.ALBIORIX_IMAGES) return Promise.resolve(true);
+      if (imageDataLoadingPromise) return imageDataLoadingPromise;
+      imageDataLoadingPromise = new Promise((resolve) => {
+        const s = document.createElement('script');
+        s.src = 'assets/imageData.js';
+        s.async = true;
+        s.onload = () => resolve(true);
+        s.onerror = () => resolve(false);
+        document.head.appendChild(s);
+      });
+      return imageDataLoadingPromise;
+    }
+
+    // Fallback automatically if any local WebP screenshot fails (e.g. offline/packaged preview)
+    document.addEventListener('error', (evt) => {
+      const target = evt && evt.target;
+      if (!target || target.tagName !== 'IMG' || target.dataset.fallbackApplied) return;
+      const rawSrc = target.getAttribute('src') || '';
+      const match = rawSrc.match(/assets\/([a-z]+-\d+)\.webp/);
+      if (!match) return;
+      target.dataset.fallbackApplied = '1';
+      loadImageDataFallback().then((loaded) => {
+        if (loaded && window.ALBIORIX_IMAGES && window.ALBIORIX_IMAGES[match[1]]) {
+          target.src = window.ALBIORIX_IMAGES[match[1]];
+        }
+      });
+    }, true);
+
+    // Guaranteed Image Resolver (Fast HTTP WebP on web, Data URI fallback on file:/// or error)
     function resolveImg(app, idx) {
       const key = app + '-' + idx;
       if (window.ALBIORIX_IMAGES && window.ALBIORIX_IMAGES[key]) {
@@ -8126,23 +8164,6 @@
       document.querySelectorAll('.carousel-dot').forEach((dot, idx) => {
         dot.classList.toggle('active', idx === activeCarouselIdx);
       });
-
-      // Update HUD Text
-      const cur = CAROUSEL_PROJECTS[activeCarouselIdx];
-      const titleEl = document.getElementById('hudTitle');
-      const catEl = document.getElementById('hudCategory');
-      const descEl = document.getElementById('hudDesc');
-      const badgesEl = document.getElementById('hudBadges');
-      const exploreBtn = document.getElementById('hudExploreBtn');
-
-      if (titleEl) titleEl.textContent = cur.title;
-      if (catEl) catEl.textContent = cur.category;
-      if (descEl) descEl.textContent = cur.desc;
-      if (exploreBtn) exploreBtn.href = cur.caseAnchor;
-
-      if (badgesEl) {
-        badgesEl.innerHTML = cur.badges.map(b => '<span class="hud-tech-pill">' + b + '</span>').join('');
-      }
     }
 
     function nextCarouselProject() {
@@ -8224,13 +8245,29 @@
 
       const track = document.getElementById('carouselTrack');
       const allowHoverParallax = !(window.matchMedia && window.matchMedia('(hover: none)').matches);
-      if (allowHoverParallax) {
+      if (allowHoverParallax && track) {
+        let heroVisible = true;
+        if ('IntersectionObserver' in window) {
+          const heroEl = document.getElementById('carousel-hero');
+          if (heroEl) {
+            new IntersectionObserver((entries) => {
+              heroVisible = entries[0].isIntersecting;
+            }, { threshold: 0.05 }).observe(heroEl);
+          }
+        }
+        let parallaxRaf = 0;
+        let lastNormX = 0, lastNormY = 0;
         window.addEventListener('mousemove', (e) => {
-          if (isDragging || !track) return;
-          const normX = (e.clientX / window.innerWidth - 0.5) * 2;
-          const normY = (e.clientY / window.innerHeight - 0.5) * 2;
-          track.style.transform = 'rotateY(' + (normX * 6) + 'deg) rotateX(' + (-normY * 4) + 'deg)';
-        });
+          if (isDragging || !heroVisible) return;
+          lastNormX = (e.clientX / window.innerWidth - 0.5) * 2;
+          lastNormY = (e.clientY / window.innerHeight - 0.5) * 2;
+          if (!parallaxRaf) {
+            parallaxRaf = requestAnimationFrame(() => {
+              parallaxRaf = 0;
+              track.style.transform = 'rotateY(' + (lastNormX * 6) + 'deg) rotateX(' + (-lastNormY * 4) + 'deg)';
+            });
+          }
+        }, { passive: true });
       }
     })();
 
@@ -8261,13 +8298,24 @@
 
       const imgEl = document.getElementById(app + '-showcase-img');
       if (imgEl) {
-        imgEl.style.opacity = '0.35';
-        imgEl.style.transform = 'scale(0.98)';
-        setTimeout(() => {
-          imgEl.src = resolveImg(app, idx);
-          imgEl.style.opacity = '1';
-          imgEl.style.transform = 'scale(1)';
-        }, 100);
+        const nextSrc = resolveImg(app, idx);
+        const curSrcAttr = imgEl.getAttribute('src') || '';
+        if (curSrcAttr !== nextSrc) {
+          imgEl.style.opacity = '0.35';
+          imgEl.style.transform = 'scale(0.98)';
+          setTimeout(() => {
+            imgEl.src = nextSrc;
+            const reveal = () => {
+              imgEl.style.opacity = '1';
+              imgEl.style.transform = 'scale(1)';
+            };
+            if (typeof imgEl.decode === 'function') {
+              imgEl.decode().then(reveal).catch(reveal);
+            } else {
+              reveal();
+            }
+          }, 90);
+        }
       }
 
       // Update active state on all matching buttons
@@ -8336,51 +8384,28 @@
       if (e.key === 'Escape') closeLightbox(null);
     });
 
-    // Celestial Canvas Animation (Albiorix Saturnian & Starfield Theme)
+    // Celestial Canvas Animation (Offscreen-Cached Saturnian Rings + Scroll-Aware Starfield)
     (function initCelestialBackground() {
       const canvas = document.getElementById('celestialCanvas');
       if (!canvas) return;
-      const ctx = canvas.getContext('2d');
-      let width, height;
+      const ctx = canvas.getContext('2d', { alpha: true });
+      const bgCache = document.createElement('canvas');
+      const bgCtx = bgCache.getContext('2d');
+
+      let width = 0, height = 0;
       let mouseX = 0, mouseY = 0;
       let targetMouseX = 0, targetMouseY = 0;
+      let isLightTheme = document.documentElement.getAttribute('data-theme') === 'light';
+      const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-      function resize() {
-        width = canvas.width = window.innerWidth;
-        height = canvas.height = window.innerHeight;
-      }
-      window.addEventListener('resize', resize);
-      resize();
+      function rebuildBackdropCache() {
+        if (!width || !height) return;
+        bgCache.width = width;
+        bgCache.height = height;
+        bgCtx.clearRect(0, 0, width, height);
 
-      window.addEventListener('mousemove', (e) => {
-        targetMouseX = (e.clientX / width - 0.5) * 2;
-        targetMouseY = (e.clientY / height - 0.5) * 2;
-      });
-
-      const stars = [];
-      for (let i = 0; i < 130; i++) {
-        stars.push({
-          x: (Math.random() - 0.5) * 2000,
-          y: (Math.random() - 0.5) * 2000,
-          z: Math.random() * 1000 + 80,
-          size: Math.random() * 1.5 + 0.4,
-          alpha: Math.random() * 0.7 + 0.3,
-          twinkleSpeed: Math.random() * 0.02 + 0.005
-        });
-      }
-
-      let angle = 0;
-
-      function render() {
-        mouseX += (targetMouseX - mouseX) * 0.04;
-        mouseY += (targetMouseY - mouseY) * 0.04;
-        angle += 0.0012;
-
-        ctx.clearRect(0, 0, width, height);
-
-        const isLightTheme = document.documentElement.getAttribute('data-theme') === 'light';
-        const grad = ctx.createRadialGradient(
-          width * 0.5 + mouseX * 40, height * 0.4 + mouseY * 30, 40,
+        const grad = bgCtx.createRadialGradient(
+          width * 0.5, height * 0.4, 40,
           width * 0.5, height * 0.5, Math.max(width, height)
         );
         if (isLightTheme) {
@@ -8392,15 +8417,12 @@
           grad.addColorStop(0.6, 'rgba(8, 9, 13, 0.2)');
           grad.addColorStop(1, 'transparent');
         }
-        ctx.fillStyle = grad;
-        ctx.fillRect(0, 0, width, height);
+        bgCtx.fillStyle = grad;
+        bgCtx.fillRect(0, 0, width, height);
 
-        const centerX = width * 0.78 + mouseX * -35;
-        const centerY = height * 0.32 + mouseY * -25;
-        ctx.save();
-        ctx.translate(centerX, centerY);
-        ctx.rotate(0.38);
-
+        bgCtx.save();
+        bgCtx.translate(width * 0.78, height * 0.32);
+        bgCtx.rotate(0.38);
         const rings = isLightTheme ? [
           { rx: 290, ry: 75, color: 'rgba(230, 57, 70, 0.10)', width: 1.5 },
           { rx: 350, ry: 92, color: 'rgba(230, 57, 70, 0.12)', width: 2 },
@@ -8412,48 +8434,144 @@
           { rx: 430, ry: 112, color: 'rgba(118, 31, 39, 0.15)', width: 1.5 },
           { rx: 510, ry: 132, color: 'rgba(231, 70, 72, 0.08)', width: 1 }
         ];
-
         rings.forEach(r => {
-          ctx.beginPath();
-          ctx.ellipse(0, 0, r.rx, r.ry, 0, 0, Math.PI * 2);
-          ctx.strokeStyle = r.color;
-          ctx.lineWidth = r.width;
-          ctx.stroke();
+          bgCtx.beginPath();
+          bgCtx.ellipse(0, 0, r.rx, r.ry, 0, 0, Math.PI * 2);
+          bgCtx.strokeStyle = r.color;
+          bgCtx.lineWidth = r.width;
+          bgCtx.stroke();
         });
+        bgCtx.restore();
+      }
 
+      function resize() {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+        rebuildBackdropCache();
+      }
+      let resizeTimer = null;
+      window.addEventListener('resize', () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(resize, 120);
+      }, { passive: true });
+      resize();
+
+      if ('MutationObserver' in window) {
+        new MutationObserver(() => {
+          const nextLight = document.documentElement.getAttribute('data-theme') === 'light';
+          if (nextLight !== isLightTheme) {
+            isLightTheme = nextLight;
+            rebuildBackdropCache();
+            if (reducedMotion || isScrollingPaused) drawFrame(performance.now());
+          }
+        }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+      }
+
+      window.addEventListener('mousemove', (e) => {
+        targetMouseX = (e.clientX / (width || 1) - 0.5) * 2;
+        targetMouseY = (e.clientY / (height || 1) - 0.5) * 2;
+      }, { passive: true });
+
+      const stars = [];
+      const starCount = width < 768 ? 55 : 95;
+      for (let i = 0; i < starCount; i++) {
+        stars.push({
+          x: (Math.random() - 0.5) * 2000,
+          y: (Math.random() - 0.5) * 2000,
+          z: Math.random() * 1000 + 80,
+          size: Math.random() * 1.5 + 0.4,
+          alpha: Math.random() * 0.7 + 0.3,
+          phase: Math.random() * Math.PI * 2,
+          twinkleSpeed: Math.random() * 0.002 + 0.0008
+        });
+      }
+
+      let angle = 0;
+      let lastDrawTime = 0;
+      let rafId = 0;
+      let isScrollingPaused = false;
+      let scrollResumeTimer = null;
+
+      function drawFrame(now) {
+        mouseX += (targetMouseX - mouseX) * 0.06;
+        mouseY += (targetMouseY - mouseY) * 0.06;
+        angle += 0.0024;
+
+        ctx.clearRect(0, 0, width, height);
+        ctx.drawImage(bgCache, 0, 0);
+
+        const centerX = width * 0.78 + mouseX * -35;
+        const centerY = height * 0.32 + mouseY * -25;
         const moonAngle = angle * 2.2;
-        const moonX = Math.cos(moonAngle) * 350;
-        const moonY = Math.sin(moonAngle) * 92;
+        const localX = Math.cos(moonAngle) * 350;
+        const localY = Math.sin(moonAngle) * 92;
+        const cosR = Math.cos(0.38);
+        const sinR = Math.sin(0.38);
+        const moonX = centerX + localX * cosR - localY * sinR;
+        const moonY = centerY + localX * sinR + localY * cosR;
+
+        ctx.beginPath();
+        ctx.arc(moonX, moonY, 10, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(231, 70, 72, 0.24)';
+        ctx.fill();
         ctx.beginPath();
         ctx.arc(moonX, moonY, 4.5, 0, Math.PI * 2);
         ctx.fillStyle = '#E74648';
-        ctx.shadowColor = '#E74648';
-        ctx.shadowBlur = 14;
         ctx.fill();
-        ctx.shadowBlur = 0;
 
-        ctx.restore();
+        const starRgb = isLightTheme ? 'rgba(23, 23, 23, ' : 'rgba(244, 244, 245, ';
+        const mx = width * 0.5 + mouseX * 20;
+        const my = height * 0.5 + mouseY * 20;
 
-        stars.forEach(s => {
-          s.alpha += Math.sin(Date.now() * s.twinkleSpeed) * 0.01;
-          const curAlpha = Math.max(0.12, Math.min(0.9, s.alpha));
+        for (let i = 0; i < stars.length; i++) {
+          const s = stars[i];
+          const curAlpha = Math.max(0.14, Math.min(0.88, s.alpha + Math.sin(now * s.twinkleSpeed + s.phase) * 0.22));
           const k = 420 / s.z;
-          const px = s.x * k + width * 0.5 + mouseX * 20;
-          const py = s.y * k + height * 0.5 + mouseY * 20;
-
+          const px = s.x * k + mx;
+          const py = s.y * k + my;
           if (px >= 0 && px <= width && py >= 0 && py <= height) {
             ctx.beginPath();
             ctx.arc(px, py, s.size * k * 0.6, 0, Math.PI * 2);
-            ctx.fillStyle = isLightTheme
-              ? 'rgba(23, 23, 23, ' + (curAlpha * 0.16).toFixed(3) + ')'
-              : 'rgba(244, 244, 245, ' + curAlpha + ')';
+            ctx.fillStyle = starRgb + (isLightTheme ? (curAlpha * 0.16).toFixed(2) : curAlpha.toFixed(2)) + ')';
             ctx.fill();
           }
-        });
-
-        requestAnimationFrame(render);
+        }
       }
-      render();
+
+      const frameIntervalMs = width < 768 ? 48 : 33;
+      function loop(now) {
+        rafId = 0;
+        if (document.hidden || isScrollingPaused || reducedMotion) return;
+        if (now - lastDrawTime >= frameIntervalMs) {
+          lastDrawTime = now;
+          drawFrame(now);
+        }
+        rafId = requestAnimationFrame(loop);
+      }
+
+      function ensureRunning() {
+        if (!rafId && !document.hidden && !isScrollingPaused && !reducedMotion) {
+          rafId = requestAnimationFrame(loop);
+        }
+      }
+
+      window.addEventListener('scroll', () => {
+        isScrollingPaused = true;
+        clearTimeout(scrollResumeTimer);
+        scrollResumeTimer = setTimeout(() => {
+          isScrollingPaused = false;
+          ensureRunning();
+        }, 160);
+      }, { passive: true });
+
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) ensureRunning();
+      });
+
+      requestAnimationFrame(() => {
+        drawFrame(performance.now());
+        if (!reducedMotion) ensureRunning();
+      });
     })();
 
     // Theme System: Dark & Light Mode Toggle + Persistence + System Sync
@@ -8515,6 +8633,7 @@
         const match = industry === 'all' || card.getAttribute('data-industry') === industry;
         card.classList.toggle('is-hidden-project', !match);
       });
+      window.dispatchEvent(new Event('albiorix:layoutchange'));
     }
 
     function selectEngagementModel(projectTypeValue) {
@@ -8533,20 +8652,43 @@
       }
     }
 
-    // Initialize Images on Page Load
+    // Initialize Carousel & Pre-Decode Critical Offscreen Showcase Screens Gently After Load
     window.addEventListener('DOMContentLoaded', () => {
-      // Set Phone Images in 3D Carousel (LOCKED & PRESERVED)
-      for (let i = 0; i < totalProjects; i++) {
-        const app = CAROUSEL_PROJECTS[i].id;
-        const imgEl = document.getElementById('carousel-img-' + i);
-        if (imgEl) imgEl.src = resolveImg(app, 1);
+      if (window.ALBIORIX_IMAGES) {
+        for (let i = 0; i < totalProjects; i++) {
+          const app = CAROUSEL_PROJECTS[i].id;
+          const imgEl = document.getElementById('carousel-img-' + i);
+          if (imgEl) imgEl.src = resolveImg(app, 1);
+        }
+        ['daisy', 'konga', 'barbri', 'crunch', 'gill'].forEach(app => {
+          const el = document.getElementById(app + '-showcase-img');
+          if (el) el.src = resolveImg(app, 1);
+        });
       }
       update3DCarousel();
+    });
 
-      // Initialize Showcase project main screens & active thumbnails
-      ['daisy', 'konga', 'barbri', 'crunch', 'gill'].forEach(app => {
-        setProjectImg(app, 1);
-      });
+    window.addEventListener('load', () => {
+      const scheduleIdle = window.requestIdleCallback || ((cb) => setTimeout(cb, 250));
+      const warmQueue = [
+        'assets/barbri-1.webp',
+        'assets/crunch-1.webp',
+        'assets/konga-1.webp',
+        'assets/gill-1.webp'
+      ];
+      let idx = 0;
+      function warmNext() {
+        if (idx >= warmQueue.length) return;
+        const pre = new Image();
+        pre.decoding = 'async';
+        pre.src = warmQueue[idx++];
+        if (typeof pre.decode === 'function') {
+          pre.decode().catch(() => {}).finally(() => scheduleIdle(warmNext));
+        } else {
+          scheduleIdle(warmNext);
+        }
+      }
+      scheduleIdle(warmNext);
     });
 
     // Interactive Engineering Ecosystem Controls
@@ -8577,15 +8719,18 @@
     }
 
 
-    // Interactive Development Journey (From Vision to Reality)
+    // Interactive Development Journey (From Vision to Reality — State-Cached & Viewport-Gated)
+    let lastActiveJourneyStep = -1;
     function activateJourneyStage(stepNum) {
+      if (stepNum === lastActiveJourneyStep) return;
       const wrap = document.getElementById('journeyTrackWrap');
       const labelEl = document.getElementById('journeyTelemetryLabel');
       const stages = document.querySelectorAll('.journey-stage');
       if (!wrap || !stages.length) return;
+      lastActiveJourneyStep = stepNum;
 
-      const pct = Math.max(0, Math.min(100, ((stepNum - 1) / 5) * 100));
-      wrap.style.setProperty('--journey-progress', pct + '%');
+      const scale = Math.max(0, Math.min(1, (stepNum - 1) / 5));
+      wrap.style.setProperty('--journey-progress-scale', scale.toFixed(4));
 
       stages.forEach(st => {
         const s = Number(st.getAttribute('data-step'));
@@ -8606,26 +8751,35 @@
       if (!section || !wrap || !stages.length) return;
 
       let userInteracting = false;
-      wrap.addEventListener('mouseenter', () => { userInteracting = true; });
-      wrap.addEventListener('mouseleave', () => { userInteracting = false; });
+      let isProcessInView = false;
+      wrap.addEventListener('mouseenter', () => { userInteracting = true; }, { passive: true });
+      wrap.addEventListener('mouseleave', () => { userInteracting = false; }, { passive: true });
 
       if ('IntersectionObserver' in window) {
-        const observer = new IntersectionObserver((entries) => {
+        const stageObserver = new IntersectionObserver((entries) => {
           entries.forEach(entry => {
             if (entry.isIntersecting) {
               entry.target.classList.add('is-in-view');
+              stageObserver.unobserve(entry.target);
             }
           });
         }, { threshold: 0.25 });
-        stages.forEach(st => observer.observe(st));
+        stages.forEach(st => stageObserver.observe(st));
+
+        const secObserver = new IntersectionObserver((entries) => {
+          isProcessInView = entries[0].isIntersecting;
+          if (isProcessInView) requestAnimationFrame(updateProgressOnScroll);
+        }, { rootMargin: '120px 0px' });
+        secObserver.observe(section);
       } else {
         stages.forEach(st => st.classList.add('is-in-view'));
+        isProcessInView = true;
       }
 
       let ticking = false;
       function updateProgressOnScroll() {
         ticking = false;
-        if (userInteracting) return;
+        if (userInteracting || !isProcessInView) return;
         const rect = section.getBoundingClientRect();
         const vh = window.innerHeight || 800;
         const start = vh * 0.78;
@@ -8637,10 +8791,9 @@
       }
 
       window.addEventListener('scroll', () => {
-        if (!ticking) {
-          ticking = true;
-          requestAnimationFrame(updateProgressOnScroll);
-        }
+        if (!isProcessInView || ticking) return;
+        ticking = true;
+        requestAnimationFrame(updateProgressOnScroll);
       }, { passive: true });
     })();
 
@@ -8712,8 +8865,11 @@
     let navManualLockTarget = null;
     let navManualLockTimer = null;
 
+    let lastActiveNavId = null;
     function setActiveNavSection(sectionId) {
+      if (sectionId === lastActiveNavId) return;
       if (typeof document.querySelectorAll !== 'function') return;
+      lastActiveNavId = sectionId;
       const navLinks = document.querySelectorAll('#primaryNavLinks a[href^="#"]');
       navLinks.forEach(link => {
         const href = link.getAttribute('href') || '';
@@ -8799,16 +8955,68 @@
         });
       });
 
+      const headerEl = document.querySelector('header');
+      const heroEl = document.getElementById('carousel-hero');
+      const sectionEls = sectionIds.map(id => ({ id, el: document.getElementById(id) })).filter(x => x.el);
+
+      let layoutCache = {
+        headerHeight: 80,
+        heroThreshold: 450,
+        docScrollHeight: 0,
+        tops: {}
+      };
+
+      function getAbsoluteTop(el) {
+        let top = 0;
+        let cur = el;
+        while (cur) {
+          top += cur.offsetTop || 0;
+          cur = cur.offsetParent;
+        }
+        return top;
+      }
+
+      function recomputeLayoutCache() {
+        const hHeight = headerEl ? headerEl.offsetHeight : 80;
+        const heroH = heroEl ? heroEl.offsetHeight : 0;
+        const nextTops = {};
+        for (let i = 0; i < sectionEls.length; i++) {
+          nextTops[sectionEls[i].id] = getAbsoluteTop(sectionEls[i].el);
+        }
+        layoutCache = {
+          headerHeight: hHeight,
+          heroThreshold: heroH ? Math.max(320, heroH * 0.65) : 450,
+          docScrollHeight: document.documentElement.scrollHeight,
+          tops: nextTops
+        };
+      }
+
+      let cacheRefreshTimer = null;
+      function scheduleCacheRefresh() {
+        if (cacheRefreshTimer) return;
+        cacheRefreshTimer = setTimeout(() => {
+          cacheRefreshTimer = null;
+          recomputeLayoutCache();
+        }, 120);
+      }
+
       function resolveCurrentSection() {
+        const sy = window.scrollY;
+        const docEl = document.documentElement;
+        if (docEl.scrollHeight !== layoutCache.docScrollHeight) {
+          layoutCache.docScrollHeight = docEl.scrollHeight;
+          scheduleCacheRefresh();
+        }
+        const vh = window.innerHeight || 800;
+
         if (navManualLockTarget) {
-          const targetEl = document.getElementById(navManualLockTarget);
-          if (targetEl) {
-            const rect = targetEl.getBoundingClientRect();
-            const headerOffset = (document.querySelector('header')?.offsetHeight || 80) + 60;
+          const targetTop = layoutCache.tops[navManualLockTarget];
+          if (targetTop !== undefined) {
+            const headerOffset = layoutCache.headerHeight + 60;
             const atBottomTarget = navManualLockTarget === 'contact' &&
-              (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 80);
-            const atTopTarget = navManualLockTarget === 'carousel-hero' && window.scrollY <= 120;
-            if (atTopTarget || atBottomTarget || Math.abs(rect.top - headerOffset) < 110) {
+              (vh + sy >= layoutCache.docScrollHeight - 80);
+            const atTopTarget = navManualLockTarget === 'carousel-hero' && sy <= 120;
+            if (atTopTarget || atBottomTarget || Math.abs((targetTop - sy) - headerOffset) < 110) {
               navManualLockTarget = null;
               clearTimeout(navManualLockTimer);
             } else {
@@ -8818,37 +9026,37 @@
           }
         }
 
-        if (window.scrollY <= 120) {
+        if (sy <= 120) {
           setActiveNavSection('carousel-hero');
           return;
         }
 
-        const docEl = document.documentElement;
-        if (window.innerHeight + window.scrollY >= docEl.scrollHeight - 80) {
+        if (vh + sy >= layoutCache.docScrollHeight - 80) {
           setActiveNavSection('contact');
           return;
         }
 
-        const headerHeight = document.querySelector('header')?.offsetHeight || 80;
-        const probeY = headerHeight + Math.min(180, Math.round((window.innerHeight || 800) * 0.25));
+        const probeAbsY = sy + layoutCache.headerHeight + Math.min(180, Math.round(vh * 0.25));
         let activeId = sectionIds[0] || 'carousel-hero';
 
         for (let i = 0; i < sectionIds.length; i++) {
-          const secEl = document.getElementById(sectionIds[i]);
-          if (!secEl) continue;
-          if (secEl.getBoundingClientRect().top <= probeY) {
-            activeId = sectionIds[i];
+          const id = sectionIds[i];
+          const secTop = layoutCache.tops[id];
+          if (secTop !== undefined && secTop <= probeAbsY) {
+            activeId = id;
           }
         }
         setActiveNavSection(activeId);
       }
 
+      let lastBackToTopVisible = null;
       function updateFloatingBackToTop() {
         if (!backToTopBtn) return;
-        const heroEl = document.getElementById('carousel-hero');
-        const threshold = heroEl ? Math.max(320, heroEl.offsetHeight * 0.65) : 450;
-        const shouldShow = window.scrollY > threshold;
-        backToTopBtn.classList.toggle('is-visible', shouldShow);
+        const shouldShow = window.scrollY > layoutCache.heroThreshold;
+        if (shouldShow !== lastBackToTopVisible) {
+          lastBackToTopVisible = shouldShow;
+          backToTopBtn.classList.toggle('is-visible', shouldShow);
+        }
       }
 
       let navTicking = false;
@@ -8863,12 +9071,24 @@
         }
       }
 
+      recomputeLayoutCache();
       window.addEventListener('scroll', onViewportUpdate, { passive: true });
-      window.addEventListener('resize', onViewportUpdate, { passive: true });
+      window.addEventListener('resize', () => {
+        recomputeLayoutCache();
+        onViewportUpdate();
+      }, { passive: true });
+      window.addEventListener('albiorix:layoutchange', () => {
+        recomputeLayoutCache();
+        onViewportUpdate();
+      });
+      window.addEventListener('load', () => {
+        recomputeLayoutCache();
+        onViewportUpdate();
+      }, { passive: true });
 
       if ('IntersectionObserver' in window) {
         const navObserver = new IntersectionObserver(() => {
-          resolveCurrentSection();
+          onViewportUpdate();
         }, { threshold: [0, 0.25, 0.6] });
         sectionIds.forEach(id => {
           const el = document.getElementById(id);
